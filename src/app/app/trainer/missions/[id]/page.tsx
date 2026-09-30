@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { archiveMissionAction, duplicateMissionAction } from "@/actions/mission-actions";
 import { InlineAction } from "@/components/trainer/confirm-action";
+import { PublishPanel } from "@/components/trainer/publish-panel";
+import { StepList } from "@/components/trainer/step-list";
 import {
   ConstraintsEditor,
   LearnerRoleForm,
@@ -13,14 +15,15 @@ import {
 } from "@/components/trainer/mission-sections";
 import { Alert } from "@/components/ui/alert";
 import { Badge, type BadgeTone } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Icon, type IconName } from "@/components/ui/icons";
 import { requirePermission } from "@/lib/auth/current-user";
 import { formatObjectives } from "@/lib/data/mission-schemas";
 import { getMissionForEdit } from "@/lib/data/mission-editor";
 import { MISSION_STATUS_LABELS } from "@/lib/data/mission-filters";
+import { checkMissionPublication } from "@/lib/data/publish";
 import { listSkills } from "@/lib/data/skills";
+import { listSteps } from "@/lib/data/steps";
 import type { MissionStatus } from "@/lib/constants";
 
 export const metadata: Metadata = { title: "Mission" };
@@ -34,7 +37,7 @@ function readiness(mission: NonNullable<Awaited<ReturnType<typeof getMissionForE
     { label: "Rôle attribué à l'apprenant", done: !!mission.learnerRole?.title?.trim(), hint: "Section « Rôle de l'apprenant »." },
     { label: "Au moins une contrainte", done: mission.constraints.length > 0, hint: "Section « Contraintes »." },
     { label: "Compétences déclarées", done: mission.skills.length > 0, hint: "Section « Compétences »." },
-    { label: "Au moins une étape", done: mission.steps.length > 0, hint: "Le Mission Builder arrive en phase 5." },
+    { label: "Au moins une étape", done: mission.steps.length > 0, hint: "Section « Étapes »." },
   ];
 }
 
@@ -80,13 +83,16 @@ export default async function MissionDetailPage({ params }: PageProps<"/app/trai
   const mission = await getMissionForEdit(scope, id);
   if (!mission) notFound();
 
-  const { own, global } = await listSkills(scope);
+  const [{ own, global }, steps, publication] = await Promise.all([
+    listSkills(scope),
+    listSteps(scope, mission.id),
+    checkMissionPublication(scope, mission.id),
+  ]);
   const available = [
     ...own.map((s) => ({ id: s.id, name: s.name, category: s.category, scope: "org" as const })),
     ...global.map((s) => ({ id: s.id, name: s.name, category: s.category, scope: "global" as const })),
   ];
   const checks = readiness(mission);
-  const remaining = checks.filter((c) => !c.done);
   const status = mission.status as MissionStatus;
   const locked = status === "PUBLISHED";
 
@@ -107,9 +113,6 @@ export default async function MissionDetailPage({ params }: PageProps<"/app/trai
           </p>
         </div>
         <div className="flex flex-wrap items-start gap-2">
-          <Button disabled aria-disabled="true" title="La publication arrive une fois les étapes créées (phase 5)">
-            Publier
-          </Button>
           <InlineAction action={duplicateMissionAction} hiddenFields={{ missionId: mission.id }} label="Dupliquer" pendingLabel="Copie…" />
           <InlineAction
             action={archiveMissionAction}
@@ -126,8 +129,10 @@ export default async function MissionDetailPage({ params }: PageProps<"/app/trai
         </Alert>
       )}
 
-      <Card variant="inset" className="p-5">
-        <h2 className="h3">Avant publication</h2>
+      <Card as="section" variant="inset" className="p-5" aria-labelledby="publication">
+        <h2 id="publication" className="h3">
+          Publication
+        </h2>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {checks.map((c) => (
             <li key={c.label} className="flex items-start gap-2 text-sm">
@@ -140,11 +145,9 @@ export default async function MissionDetailPage({ params }: PageProps<"/app/trai
             </li>
           ))}
         </ul>
-        {remaining.length === 0 && (
-          <Alert tone="success" className="mt-4">
-            Tous les éléments sont réunis. La publication sera ouverte avec le Mission Builder.
-          </Alert>
-        )}
+        <div className="mt-5">
+          <PublishPanel missionId={mission.id} status={status} issues={publication?.issues ?? []} />
+        </div>
       </Card>
 
       <Section id="section-fiche" locked={locked} icon="file" title="Fiche de la mission" description="Titre, secteur, métier, niveau, durée et mode de réalisation.">
@@ -222,7 +225,7 @@ export default async function MissionDetailPage({ params }: PageProps<"/app/trai
       <Section id="section-competences" locked={locked} icon="award" title="Compétences" description="Ce que l'apprenant mobilise. Le bilan de fin de mission s'appuie dessus.">
         {available.length === 0 ? (
           <Alert tone="info">
-            Aucune compétence disponible. <Link href="/app/trainer/skills" className="text-accent underline-offset-4 hover:underline">Créez votre référentiel</Link> pour
+            Aucune compétence disponible. <Link href="/app/trainer/skills" className="text-accent underline underline-offset-4">Créez votre référentiel</Link> pour
             pouvoir en rattacher à cette mission.
           </Alert>
         ) : (
@@ -230,20 +233,27 @@ export default async function MissionDetailPage({ params }: PageProps<"/app/trai
         )}
       </Section>
 
-      <Section id="section-etapes" locked={locked} icon="layers" title="Étapes" description="Le déroulé de la mission : analyse, décisions, livrables.">
-        {mission.steps.length === 0 ? (
-          <Alert tone="info">Aucune étape. Le Mission Builder, qui permet de les créer et de les réorganiser, est développé en phase 5.</Alert>
-        ) : (
-          <ol className="space-y-2">
-            {mission.steps.map((step, i) => (
-              <li key={step.id} className="card-inset flex items-center gap-3 px-3 py-2.5">
-                <span className="mono-num text-xs text-text-muted">{String(i + 1).padStart(2, "0")}</span>
-                <span className="flex-1 text-sm">{step.title}</span>
-                <Badge>{step.stepType}</Badge>
-              </li>
-            ))}
-          </ol>
-        )}
+      <Section id="section-etapes" locked={false} icon="layers" title="Étapes" description="Le déroulé de la mission : analyse, décisions, livrables.">
+        <StepList
+          missionId={mission.id}
+          locked={locked}
+          steps={steps.map((step) => ({
+            id: step.id,
+            key: step.key,
+            title: step.title,
+            stepType: step.stepType,
+            estimatedMinutes: step.estimatedMinutes,
+            isOptional: step.isOptional,
+            isLocked: step.isLocked,
+            counts: {
+              tasks: step._count.tasks,
+              decisions: step._count.decisions,
+              deliverables: step._count.deliverables,
+              resources: step._count.resources,
+              datasets: step._count.datasets,
+            },
+          }))}
+        />
       </Section>
     </div>
   );

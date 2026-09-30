@@ -8,7 +8,7 @@ Chaque phase suit : expliquer → développer → tester → identifier → corr
 | 2 | Authentification + rôles + organisations + invitations | **DONE** (voir ci-dessous) |
 | 3 | Dashboard Trainer | **DONE** (voir ci-dessous) |
 | 4 | Création d'une mission (fiche, scénario, rôle, contraintes) | **DONE** (voir ci-dessous) |
-| 5 | Mission Builder (étapes, drag & drop, verrouillage, duplication) | À faire |
+| 5 | Mission Builder (étapes, drag & drop, verrouillage, duplication) | **DONE** (voir ci-dessous) |
 | 6 | Étapes et tâches (types d'action, graders auto) | À faire |
 | 7 | Décisions et conséquences (branching, contraintes) | À faire |
 | 8 | Ressources et données (stockage privé, jeux de données, suivi) | À faire |
@@ -152,3 +152,32 @@ Chaque phase suit : expliquer → développer → tester → identifier → corr
 - Le versionnement d'une mission publiée n'est pas implémenté : en attendant, la voie prévue est la duplication, et l'écran l'indique.
 - Les ressources, jeux de données, étapes, décisions et livrables se créent aux phases 5 à 9 : la page de mission les affichera au fur et à mesure.
 - Aucun import de cours ni génération par IA : phases 14 et 16.
+
+## Phase 5 — rapport
+
+### Développé
+- **Mission Builder** : liste des étapes avec numérotation, type d'action, clé technique, durée et inventaire du contenu (tâches, décisions, livrables, ressources, jeux de données).
+- **Réorganisation** : glisser-déposer à la souris, et boutons Monter et Descendre qui en sont l'équivalent clavier et tactile. Le réordonnancement complet part en une seule requête ; en cas d'échec, l'ordre affiché revient à celui du serveur.
+- **Ajout, duplication, verrouillage et suppression d'étape**. La duplication copie tâches, compétences, ressources, jeux de données, livrables avec leur grille, décisions, options et conséquences, et se place juste après l'originale.
+- **Éditeur d'étape** : titre, type d'action, durée, points, caractère facultatif, objectif, contexte, consigne, critères de réussite (réservés au serveur) et les trois feedbacks (réussite, réussite partielle, échec).
+- **Publication** : règles de validation pures et testables, panneau qui liste chaque point bloquant avec un lien vers la section à corriger, publication horodatée, et retour au brouillon pour reprendre l'édition.
+- **Règles de publication** : briefing rédigé, rôle attribué, au moins une compétence, au moins une étape, au moins une étape jouable (ni facultative ni verrouillée), tout livrable doté d'au moins un critère, toute décision avec au moins deux options, toute option avec une conséquence, aucun branchement vers une étape inexistante.
+- **Intégrité du branchement** : supprimer une étape efface les renvois des conséquences qui la désignaient, au lieu de laisser le moteur pointer dans le vide.
+
+### Testé
+- Unitaires (Vitest, 78 tests au total) : les neuf règles de publication, y compris l'ordre et les ancres des problèmes signalés.
+- Intégration sur base jetable : attribution des clés d'étape et de l'ordre, réordonnancement avec identifiants inconnus, dupliqués ou manquants, déplacement d'un cran et refus aux bornes, renumérotation après suppression, effacement des renvois de branchement, duplication complète d'une étape avec ressource révélée remappée et renvoi inter-étapes conservé, publication et dépublication, refus de modifier les étapes d'une mission publiée, cloisonnement par organisation.
+- E2E (Playwright, desktop et mobile, 95 tests au total) : ajout de trois étapes, réorganisation au clavier, bouton Monter désactivé sur la première étape, duplication placée au bon rang, verrouillage, suppression, édition détaillée persistée après rechargement, refus d'un titre trop court, liste des points bloquants puis publication, gel du contenu une fois publié, retour au brouillon, et refus de publier une mission dont toutes les étapes sont verrouillées.
+- `eslint`, `tsc --noEmit`, `next build` : verts. Suite e2e passée trois fois de suite.
+
+### Problèmes rencontrés et corrigés
+- **Liste d'étapes qui ignorait les changements serveur** : l'affichage dérivait entièrement d'un état local synchronisé uniquement sur la liste des identifiants. Verrouiller une étape, la renommer ou voir ses compteurs évoluer restait invisible jusqu'au rechargement. L'état local ne retient plus que l'ordre ; le contenu vient toujours du serveur.
+- **Copie d'étape mal placée** : la copie partageait son rang avec l'étape suivante et se retrouvait derrière elle. Les étapes suivantes sont maintenant décalées avant l'insertion. Détecté par un test d'intégration.
+- **Défaut d'accessibilité** : les liens « Corriger » du panneau de publication ne se distinguaient du texte environnant que par la couleur. Ils sont désormais soulignés, comme les autres liens en pleine ligne de texte.
+- **Règles de publication enfermées côté serveur** : la validation, pourtant purement fonctionnelle, vivait dans un module réservé au serveur et n'était pas testable isolément. Elle a été extraite dans son propre module.
+- Trois attentes de la phase 4 sont devenues fausses avec l'arrivée de la publication et du builder ; elles ont été mises à jour plutôt que contournées.
+
+### Problèmes restants
+- Une étape n'a pas encore de contenu : tâches en phase 6, décisions et conséquences en phase 7, ressources et données en phase 8, livrables en phase 9. Les règles de publication les couvrent déjà, donc elles s'appliqueront sans changement.
+- Le glisser-déposer repose sur l'API native du navigateur : il ne fonctionne pas au doigt sur mobile, où les boutons Monter et Descendre prennent le relais.
+- Repasser une mission publiée en brouillon ne gèle pas les sessions en cours, puisque les sessions n'existent pas encore (phase 14). Le versionnement reste à faire.

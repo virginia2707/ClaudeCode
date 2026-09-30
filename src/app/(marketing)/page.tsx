@@ -584,7 +584,7 @@ export default function LandingPage() {
             </div>
             <p className="mt-6 text-xs text-text-muted">
               Vous préférez d&apos;abord comprendre l&apos;approche ?{" "}
-              <Link href="#pourquoi" className="text-accent underline-offset-4 hover:underline">
+              <Link href="#pourquoi" className="text-accent underline underline-offset-4">
                 Lire « Pourquoi les missions »
               </Link>
               .

@@ -8,7 +8,7 @@ L'apprenant est placé dans une situation professionnelle réaliste ; le formate
 
 ## État du projet
 
-Développement par phases (méthode RCTFC). **Phases 1 à 4 terminées** : architecture et design system, authentification et organisations, tableau de bord formateur, puis création et édition d'une mission (fiche, briefing immersif, rôle, contraintes, objectifs, compétences). Voir `docs/03-development-plan.md` pour le détail et les rapports de phase.
+Développement par phases (méthode RCTFC). **Phases 1 à 5 terminées** : architecture et design system, authentification et organisations, tableau de bord formateur, création et édition d'une mission, puis Mission Builder (étapes réorganisables, verrouillage, duplication) et publication validée. Voir `docs/03-development-plan.md` pour le détail et les rapports de phase.
 
 | Document | Contenu |
 |---|---|
@@ -73,7 +73,7 @@ src/components/trainer/  liste et actions de missions, éditeurs de mission, ges
 src/components/demo/     aperçu interactif de décision
 src/lib/constants.ts     valeurs canoniques (rôles, plans, statuts, types)
 src/lib/auth/            sessions JWT, mots de passe, schémas Zod, limitation de débit, jetons
-src/lib/data/            accès aux données cloisonné par organisation (missions, compétences, apprenants)
+src/lib/data/            accès aux données cloisonné par organisation (missions, étapes, compétences, apprenants) et règles de publication
 src/lib/authz/           matrice rôles → permissions
 src/actions/             server actions (authentification, organisation)
 src/lib/mission-engine/  registre des mécaniques, état d'exécution, vérification des contraintes

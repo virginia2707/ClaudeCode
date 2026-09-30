@@ -30,7 +30,7 @@ async function createMission(page: Page, title: string) {
   await form.getByRole("button", { name: "Créer la mission" }).click();
   // Attendre un repère propre à la page de détail : l'URL /missions/new
   // correspondrait elle aussi à un motif d'identifiant.
-  await expect(page.getByRole("heading", { name: "Avant publication" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Publication", exact: true })).toBeVisible();
   return page.url();
 }
 
@@ -66,10 +66,11 @@ test.describe("création d'une mission", () => {
 
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
     await expect(page.getByText("Brouillon").first()).toBeVisible();
-    await expect(page.getByText("Avant publication")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Publication", exact: true })).toBeVisible();
     await expect(page.getByText("Briefing rédigé")).toBeVisible();
-    // Rien n'est encore fait : la publication reste fermée.
-    await expect(page.getByRole("button", { name: "Publier" })).toBeDisabled();
+    // Rien n'est encore fait : la publication reste fermée et liste les manques.
+    await expect(page.getByText("points à régler avant publication")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Publier la mission" })).toHaveCount(0);
     await noSeriousA11y(page);
 
     // La mission apparaît dans la liste, en brouillon.
@@ -91,15 +92,15 @@ test.describe("mission publiée", () => {
     await login(page, TRAINER);
     await page.goto("/app/trainer/missions?status=PUBLISHED&q=" + encodeURIComponent("48 heures"));
     await page.getByRole("link", { name: "48 heures pour lancer le produit", exact: true }).first().click();
-    await expect(page.getByRole("heading", { name: "Avant publication" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Publication", exact: true })).toBeVisible();
 
     await expect(page.getByText("Mission publiée : contenu figé")).toBeVisible();
     // Les champs et boutons des sections sont neutralisés.
     await expect(page.getByRole("textbox", { name: "Titre de la mission" })).toBeDisabled();
     await expect(page.getByRole("button", { name: "Enregistrer le briefing" })).toBeDisabled();
     await expect(page.getByRole("button", { name: "Ajouter la contrainte" })).toBeDisabled();
-    // Dupliquer reste possible : c'est le chemin pour faire évoluer la mission.
-    await expect(page.getByRole("button", { name: "Dupliquer" })).toBeEnabled();
+    // Dupliquer la mission reste possible : c'est le chemin pour la faire évoluer.
+    await expect(page.getByRole("button", { name: "Dupliquer" }).first()).toBeEnabled();
   });
 });
 
@@ -158,8 +159,8 @@ test.describe("édition d'une mission", () => {
       "Analyser des données de marché\nArbitrer sous contrainte de budget",
     );
     await expect(page.getByRole("checkbox", { name: /Analyse de données/ })).toBeChecked();
-    // Seule l'étape manquante reste signalée (le Mission Builder arrive en phase 5).
-    await expect(page.getByText("Le Mission Builder arrive en phase 5.")).toBeVisible();
+    // Seule l'étape manquante reste signalée.
+    await expect(page.getByText("La mission ne contient aucune étape.")).toBeVisible();
     await expect(page.getByText("Section « Briefing immersif »")).toHaveCount(0);
 
     // Suppression d'une contrainte
