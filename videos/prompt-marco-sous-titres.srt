@@ -1,0 +1,61 @@
+1
+00:00:00,550 --> 00:00:04,839
+Chef Marco demande à son robot Pixel :
+« Fais-moi quelque chose de bon ! »
+
+2
+00:00:05,150 --> 00:00:07,268
+Et Pixel apporte… une chaussure.
+
+3
+00:00:08,550 --> 00:00:11,783
+Pas de panique !
+Le problème, ce n'est pas le robot.
+
+4
+00:00:11,950 --> 00:00:15,461
+C'est la consigne.
+Un bon prompt, ça se construit !
+
+5
+00:00:16,450 --> 00:00:19,381
+Un : le rôle.
+Tu es chef pâtissier.
+
+6
+00:00:22,450 --> 00:00:26,043
+Deux : le contexte.
+C'est pour l'anniversaire de ma fille.
+
+7
+00:00:28,450 --> 00:00:31,485
+Trois : la tâche.
+Propose-moi un gâteau.
+
+8
+00:00:34,450 --> 00:00:37,822
+Quatre : le format.
+Donne la recette en cinq étapes.
+
+9
+00:00:40,450 --> 00:00:44,890
+Cinq : les contraintes.
+Sans gluten, et voici un exemple.
+
+10
+00:00:46,550 --> 00:00:48,947
+Et là… Pixel sert un gâteau parfait !
+
+11
+00:00:49,950 --> 00:00:53,763
+Même robot, meilleure consigne,
+résultat incroyable.
+
+12
+00:00:56,350 --> 00:00:59,989
+Rôle, contexte, tâche, format, contraintes.
+
+13
+00:01:00,350 --> 00:01:02,689
+À vous de cuisiner votre prochain prompt !
+
