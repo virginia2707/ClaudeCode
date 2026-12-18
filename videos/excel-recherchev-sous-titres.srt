@@ -1,0 +1,54 @@
+1
+00:00:00,350 --> 00:00:04,739
+Léo est libraire. Son catalogue :
+cinq mille livres, dans un tableau Excel.
+
+2
+00:00:04,850 --> 00:00:11,629
+Un client demande le prix du livre n° 4821.
+Léo fait défiler, défiler, défiler…
+
+3
+00:00:12,050 --> 00:00:14,903
+Heureusement, voici le détective RECHERCHEV !
+
+4
+00:00:14,950 --> 00:00:18,657
+Son principe : un avis de recherche,
+en quatre informations.
+
+5
+00:00:19,950 --> 00:00:24,126
+Un : la valeur cherchée.
+Le numéro du livre, dans la cellule E2.
+
+6
+00:00:25,950 --> 00:00:28,547
+Deux : la table.
+Le catalogue, de A à C.
+
+7
+00:00:31,950 --> 00:00:35,827
+Trois : le numéro de colonne.
+Le prix se trouve dans la troisième.
+
+8
+00:00:37,950 --> 00:00:41,145
+Quatre : FAUX.
+Pour une correspondance exacte.
+
+9
+00:00:44,150 --> 00:00:47,259
+Entrée ! 12,90 €, en une seconde.
+
+10
+00:00:50,150 --> 00:00:57,142
+Et avec un Excel récent, RECHERCHEX fait encore mieux :
+trois informations seulement,
+et elle sait même chercher à gauche.
+
+11
+00:00:58,350 --> 00:01:03,294
+RECHERCHEV pour retrouver. RECHERCHEX pour simplifier.
+À vous de mener l'enquête !
+
