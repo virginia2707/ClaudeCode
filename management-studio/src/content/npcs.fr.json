@@ -1,0 +1,277 @@
+[
+  {
+    "id": "emma",
+    "name": "Emma Laurent",
+    "role": "Cheffe de projet",
+    "experience": 9,
+    "skills": {
+      "technical": 70,
+      "relational": 50,
+      "organisation": 85,
+      "client": 60,
+      "analysis": 75
+    },
+    "goals": [
+      "Livrer le projet en cours sans défaut majeur",
+      "Obtenir un rôle de référente"
+    ],
+    "needs": [
+      "Des priorités claires",
+      "La reconnaissance du travail de fond"
+    ],
+    "motivations": [
+      "Qualité du travail",
+      "Autonomie"
+    ],
+    "base": {
+      "trust": 55,
+      "motivation": 60,
+      "satisfaction": 55,
+      "workload": 72
+    },
+    "look": {
+      "skin": "#E8B796",
+      "hair": "long",
+      "hairColor": "#3B2A20",
+      "outfit": "#7C3AED",
+      "accessory": "glasses"
+    },
+    "relations": {
+      "lucas": -10,
+      "sofia": 40,
+      "karim": 20,
+      "chloe": 30,
+      "theo": 25
+    },
+    "bio": "Rigoureuse et perfectionniste, elle porte une grande partie du projet en cours."
+  },
+  {
+    "id": "lucas",
+    "name": "Lucas Martin",
+    "role": "Responsable relation client",
+    "experience": 4,
+    "skills": {
+      "technical": 55,
+      "relational": 75,
+      "organisation": 45,
+      "client": 85,
+      "analysis": 50
+    },
+    "goals": [
+      "Fidéliser les comptes importants",
+      "Gagner en visibilité auprès de la direction"
+    ],
+    "needs": [
+      "Des délais réalistes à annoncer aux clients",
+      "Être consulté avant les engagements"
+    ],
+    "motivations": [
+      "Résultats visibles",
+      "Contact client"
+    ],
+    "base": {
+      "trust": 50,
+      "motivation": 65,
+      "satisfaction": 60,
+      "workload": 65
+    },
+    "look": {
+      "skin": "#C99A78",
+      "hair": "short",
+      "hairColor": "#1F1A17",
+      "outfit": "#14B8A6",
+      "accessory": "none"
+    },
+    "relations": {
+      "emma": -5,
+      "sofia": 35,
+      "karim": 10,
+      "chloe": 25,
+      "theo": 30
+    },
+    "bio": "Énergique et à l'aise à l'oral, il promet parfois plus vite qu'il ne peut tenir."
+  },
+  {
+    "id": "sofia",
+    "name": "Sofia Benali",
+    "role": "Qualité et support",
+    "experience": 6,
+    "skills": {
+      "technical": 60,
+      "relational": 85,
+      "organisation": 65,
+      "client": 80,
+      "analysis": 60
+    },
+    "goals": [
+      "Réduire les réclamations",
+      "Se former à la médiation"
+    ],
+    "needs": [
+      "Un cadre clair pour escalader les problèmes"
+    ],
+    "motivations": [
+      "Aider",
+      "Équipe soudée"
+    ],
+    "base": {
+      "trust": 60,
+      "motivation": 70,
+      "satisfaction": 65,
+      "workload": 55
+    },
+    "look": {
+      "skin": "#B98568",
+      "hair": "curly",
+      "hairColor": "#1A1412",
+      "outfit": "#F5B942",
+      "accessory": "none"
+    },
+    "relations": {
+      "emma": 40,
+      "lucas": 35,
+      "karim": 30,
+      "chloe": 45,
+      "theo": 35
+    },
+    "bio": "Attentive aux autres, elle perçoit tôt les tensions dans l'équipe."
+  },
+  {
+    "id": "karim",
+    "name": "Karim Haddad",
+    "role": "Expert métier senior",
+    "experience": 15,
+    "skills": {
+      "technical": 90,
+      "relational": 55,
+      "organisation": 70,
+      "client": 60,
+      "analysis": 85
+    },
+    "goals": [
+      "Transmettre son expertise",
+      "Être associé aux décisions de fond"
+    ],
+    "needs": [
+      "Reconnaissance de son expertise",
+      "Une perspective d'évolution"
+    ],
+    "motivations": [
+      "Expertise",
+      "Reconnaissance"
+    ],
+    "base": {
+      "trust": 40,
+      "motivation": 45,
+      "satisfaction": 40,
+      "workload": 50
+    },
+    "look": {
+      "skin": "#D9A988",
+      "hair": "short",
+      "hairColor": "#6B6B6B",
+      "outfit": "#334155",
+      "accessory": "glasses"
+    },
+    "relations": {
+      "emma": 20,
+      "lucas": 10,
+      "sofia": 30,
+      "chloe": 35,
+      "theo": 20
+    },
+    "bio": "Très expérimenté, il s'est replié après plusieurs propositions restées sans réponse."
+  },
+  {
+    "id": "chloe",
+    "name": "Chloé Moreau",
+    "role": "Assistante de projet (junior)",
+    "experience": 1,
+    "skills": {
+      "technical": 45,
+      "relational": 60,
+      "organisation": 40,
+      "client": 50,
+      "analysis": 40
+    },
+    "goals": [
+      "Monter en compétences",
+      "Gagner en autonomie"
+    ],
+    "needs": [
+      "De l'accompagnement",
+      "Des retours réguliers"
+    ],
+    "motivations": [
+      "Apprendre",
+      "Se sentir utile"
+    ],
+    "base": {
+      "trust": 60,
+      "motivation": 75,
+      "satisfaction": 65,
+      "workload": 40
+    },
+    "look": {
+      "skin": "#F0C8A8",
+      "hair": "bun",
+      "hairColor": "#8B5A2B",
+      "outfit": "#EC4899",
+      "accessory": "none"
+    },
+    "relations": {
+      "emma": 30,
+      "lucas": 25,
+      "sofia": 45,
+      "karim": 35,
+      "theo": 30
+    },
+    "bio": "Arrivée il y a un an, elle apprend vite mais n'ose pas toujours demander de l'aide."
+  },
+  {
+    "id": "theo",
+    "name": "Théo Girard",
+    "role": "Coordinateur des opérations",
+    "experience": 5,
+    "skills": {
+      "technical": 65,
+      "relational": 55,
+      "organisation": 75,
+      "client": 55,
+      "analysis": 60
+    },
+    "goals": [
+      "Fluidifier les flux de travail",
+      "Prendre plus de responsabilités"
+    ],
+    "needs": [
+      "Des consignes stables",
+      "De la visibilité sur les priorités"
+    ],
+    "motivations": [
+      "Efficacité",
+      "Reconnaissance du collectif"
+    ],
+    "base": {
+      "trust": 50,
+      "motivation": 55,
+      "satisfaction": 55,
+      "workload": 60
+    },
+    "look": {
+      "skin": "#E3B48E",
+      "hair": "short",
+      "hairColor": "#4A3320",
+      "outfit": "#0EA5E9",
+      "accessory": "none"
+    },
+    "relations": {
+      "emma": 25,
+      "lucas": 30,
+      "sofia": 35,
+      "karim": 20,
+      "chloe": 30
+    },
+    "bio": "Pragmatique, il fait tourner le quotidien et déteste les consignes qui changent sans cesse."
+  }
+]

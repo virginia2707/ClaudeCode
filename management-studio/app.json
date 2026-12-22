@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Management Studio",
+    "slug": "management-studio",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#101828",
+    "platforms": ["android", "web"],
+    "android": {
+      "package": "com.vibizlab.managementstudio",
+      "versionCode": 1
+    },
+    "web": { "bundler": "metro", "output": "single" },
+    "extra": { "brand": "Vibizlab" }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$comment": "Manifeste des ressources graphiques. Toutes les ressources actuelles sont des PLACEHOLDERS vectoriels originaux générés dans le code (react-native-svg / View). Aucune image tierce n'est utilisée. Remplacez-les en conservant l'identifiant (voir docs/REPLACE_ASSETS.md).",
+  "license_default": "Original Vibizlab — créé pour ce projet, placeholder temporaire",
+  "assets": [
+    { "id": "logo.splash", "name": "Logo Management Studio (bloc isométrique)", "format": "SVG inline", "dimensions": "220x140 (viewBox)", "location": "src/ui/screens/onboarding.tsx (SplashScreen)", "usage": "Écran de lancement", "status": "placeholder", "license": "Original Vibizlab" },
+    { "id": "avatar.base", "name": "Avatar personnalisable (peau, coiffure x4, tenue, lunettes)", "format": "SVG inline", "dimensions": "100x100 (viewBox)", "location": "src/ui/avatar.tsx", "usage": "Avatar du joueur et des collaborateurs", "status": "placeholder", "license": "Original Vibizlab" },
+    { "id": "avatar.expressions", "name": "Expressions faciales (neutre, joyeux, inquiet, contrarié, en colère, surpris)", "format": "SVG inline", "dimensions": "100x100", "location": "src/ui/avatar.tsx", "usage": "Dialogues, équipe, bilan", "status": "placeholder", "license": "Original Vibizlab" },
+    { "id": "room.isoblock", "name": "Bloc isométrique de salle (7 couleurs)", "format": "SVG inline", "dimensions": "100x80 (viewBox)", "location": "src/ui/screens/world.tsx (IsoBlock)", "usage": "Carte de l'entreprise, en-têtes de salle, introduction de mission", "status": "placeholder", "license": "Original Vibizlab" },
+    { "id": "chart.radar", "name": "Radar de compétences", "format": "SVG inline", "dimensions": "320x320", "location": "src/ui/radar.tsx", "usage": "Profil de compétences", "status": "final", "license": "Original Vibizlab" },
+    { "id": "icons.emoji", "name": "Icônes d'interface (emoji système)", "format": "Texte Unicode", "dimensions": "variable", "location": "src/ui/screens/*.tsx", "usage": "Raccourcis, badges", "status": "placeholder", "license": "Glyphes fournis par le système de l'utilisateur (non redistribués)" },
+    { "id": "app.icon", "name": "Icône d'application Android", "format": "PNG 1024x1024", "dimensions": "1024x1024", "location": "ABSENT — à fournir (champ expo.icon dans app.json)", "usage": "Google Play / lanceur", "status": "missing", "license": "à définir" },
+    { "id": "app.splash", "name": "Image de démarrage native", "format": "PNG", "dimensions": "1284x2778", "location": "ABSENT — à fournir (expo.splash)", "usage": "Démarrage natif", "status": "missing", "license": "à définir" },
+    { "id": "store.assets", "name": "Captures et visuel de présentation Google Play", "format": "PNG/JPG", "dimensions": "512x512 icône, 1024x500 bannière, captures 16:9 ou 9:16", "location": "ABSENT — à produire", "usage": "Fiche Google Play", "status": "missing", "license": "à définir" },
+    { "id": "audio.sfx", "name": "Effets sonores discrets", "format": "MP3/OGG", "dimensions": "n/a", "location": "ABSENT — le réglage « effets sonores » existe mais aucun son n'est fourni", "usage": "Interactions", "status": "missing", "license": "à définir" }
+  ]
+}

@@ -1,0 +1,502 @@
+{
+  "id": "m09",
+  "world": 5,
+  "order": 9,
+  "title": "Déléguer efficacement",
+  "difficulty": 2,
+  "minGrade": 2,
+  "intro": {
+    "scene": "office",
+    "lines": [
+      "Jeudi. Vous restez tard tous les soirs, et pourtant vous êtes en retard sur tout.",
+      "Le chantier de simplification du processus avance mal : vous voulez tout contrôler."
+    ]
+  },
+  "context": "Karim a identifié des simplifications de processus. Plutôt que de tout piloter vous-même, vous pouvez déléguer — mais confier un résultat, avec les bons moyens et un suivi adapté, n'est pas confier une corvée.",
+  "npcs": [
+    "karim",
+    "chloe",
+    "theo",
+    "emma"
+  ],
+  "objectives": [
+    "Choisir la bonne personne selon compétence, charge et développement",
+    "Briefer une délégation : résultat, limites, moyens, point d'étape",
+    "Utiliser une matrice RACI"
+  ],
+  "dayGoals": [
+    "Cartographier les tâches du chantier",
+    "Répartir les rôles avec une matrice RACI",
+    "Briefer et suivre"
+  ],
+  "time": 8,
+  "maxPoints": 26,
+  "infos": {
+    "i_skills": {
+      "label": "Compétences et envies",
+      "text": "Karim : expert du processus, souhaite transmettre. Chloé : veut gagner en autonomie, a besoin d'un cadre. Théo : bon coordinateur, charge à 60 %.",
+      "key": true
+    },
+    "i_myload": {
+      "label": "Votre charge",
+      "text": "Vous consacrez 11 h par semaine à des tâches que d'autres pourraient faire, au détriment de la stratégie.",
+      "key": true
+    },
+    "i_risk": {
+      "label": "Points sensibles",
+      "text": "Une tâche est critique : la validation des changements de processus avant mise en œuvre.",
+      "key": true
+    }
+  },
+  "actions": [
+    {
+      "id": "a_mine",
+      "room": "office",
+      "kind": "investigate",
+      "label": "Faire l'inventaire de vos propres tâches",
+      "cost": 1,
+      "reveals": [
+        "i_myload"
+      ],
+      "points": 2,
+      "tags": [
+        "organisation"
+      ]
+    },
+    {
+      "id": "a_profiles",
+      "room": "hr",
+      "kind": "investigate",
+      "label": "Passer en revue compétences et souhaits d'évolution",
+      "cost": 1,
+      "reveals": [
+        "i_skills",
+        "i_risk"
+      ],
+      "points": 3,
+      "tags": [
+        "delegation",
+        "leadership"
+      ]
+    },
+    {
+      "id": "a_tool_raci",
+      "room": "training",
+      "kind": "tool",
+      "label": "Construire la matrice RACI du chantier",
+      "cost": 2,
+      "tool": {
+        "id": "raci",
+        "minQuality": 75,
+        "data": {
+          "tasks": [
+            "Cartographier le processus actuel",
+            "Proposer les simplifications",
+            "Former l'équipe aux nouvelles étapes",
+            "Valider les changements avant mise en œuvre"
+          ],
+          "people": [
+            "Vous",
+            "Karim",
+            "Chloé",
+            "Théo"
+          ]
+        }
+      },
+      "points": 4,
+      "tags": [
+        "delegation",
+        "organisation"
+      ],
+      "effect": {
+        "flags": [
+          "raci_ready"
+        ]
+      }
+    },
+    {
+      "id": "a_assign",
+      "room": "office",
+      "kind": "assign",
+      "label": "Confier les tâches du chantier",
+      "cost": 1,
+      "assign": {
+        "tasks": [
+          {
+            "id": "t_map",
+            "label": "Cartographier le processus actuel",
+            "load": 1,
+            "skill": "analysis",
+            "difficulty": 2
+          },
+          {
+            "id": "t_prop",
+            "label": "Proposer les simplifications",
+            "load": 2,
+            "skill": "technical",
+            "difficulty": 3
+          },
+          {
+            "id": "t_train",
+            "label": "Former l'équipe aux nouvelles étapes",
+            "load": 1,
+            "skill": "relational",
+            "difficulty": 2
+          },
+          {
+            "id": "t_validate",
+            "label": "Valider les changements avant mise en œuvre",
+            "load": 1,
+            "skill": "analysis",
+            "difficulty": 3,
+            "critical": true
+          }
+        ],
+        "candidates": [
+          "karim",
+          "chloe",
+          "theo",
+          "emma",
+          "player"
+        ]
+      },
+      "tags": [
+        "delegation"
+      ]
+    },
+    {
+      "id": "a_brief_chloe",
+      "room": "openspace",
+      "kind": "talk",
+      "label": "Briefer Chloé sur la tâche de formation",
+      "cost": 1,
+      "npc": "chloe",
+      "dialogue": "d_brief",
+      "tags": [
+        "delegation",
+        "communication"
+      ]
+    },
+    {
+      "id": "a_checkpoints",
+      "room": "office",
+      "kind": "decision",
+      "label": "Fixer des points d'étape courts avec chacun",
+      "cost": 1,
+      "strategy": {
+        "pros": [
+          "Sécurise sans étouffer"
+        ],
+        "cons": [
+          "Demande du suivi"
+        ],
+        "risks": [
+          "Si trop fréquents, deviennent du contrôle"
+        ]
+      },
+      "outcomes": [
+        {
+          "if": {
+            "flag": "raci_ready"
+          },
+          "text": "Chacun connaît son rôle et la cadence de suivi. Vous gagnez du temps de pilotage.",
+          "effect": {
+            "ind": {
+              "productivity": 4,
+              "trust": 3,
+              "workload": -3
+            },
+            "delayed": [
+              {
+                "inDays": 2,
+                "label": "Le chantier avance : les premières simplifications sont mises en œuvre.",
+                "effect": {
+                  "ind": {
+                    "productivity": 5,
+                    "quality": 3
+                  }
+                }
+              }
+            ]
+          },
+          "points": 4
+        },
+        {
+          "text": "Les points d'étape rassurent, mais les rôles restent flous.",
+          "effect": {
+            "ind": {
+              "productivity": 1
+            }
+          },
+          "points": 1
+        }
+      ],
+      "tags": [
+        "performance",
+        "delegation"
+      ]
+    },
+    {
+      "id": "a_micro",
+      "room": "office",
+      "kind": "decision",
+      "label": "Déléguer mais valider chaque détail vous-même",
+      "cost": 1,
+      "group": "style",
+      "strategy": {
+        "pros": [
+          "Maîtrise totale"
+        ],
+        "cons": [
+          "Goulot d'étranglement"
+        ],
+        "risks": [
+          "Démotivation, dépendance"
+        ]
+      },
+      "effect": {
+        "ind": {
+          "motivation": -4,
+          "productivity": -2,
+          "workload": 4
+        },
+        "npc": {
+          "chloe": {
+            "motivation": -5
+          },
+          "karim": {
+            "motivation": -5,
+            "trust": -3
+          },
+          "theo": {
+            "motivation": -3
+          }
+        }
+      },
+      "points": -3,
+      "tags": [
+        "delegation"
+      ]
+    }
+  ],
+  "dialogues": {
+    "d_brief": {
+      "id": "d_brief",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "chloe",
+          "text": "Vous voulez que je prépare la formation de l'équipe aux nouvelles étapes ? Je ne suis pas sûre d'y arriver.",
+          "emotion": "worried",
+          "choices": [
+            {
+              "text": "« Le résultat attendu : une session d'une heure, vendredi prochain. Vous avez toute latitude sur le format. Karim sera votre référent, et on se voit mercredi pour un point. »",
+              "next": "n2",
+              "points": 5,
+              "tags": [
+                "delegation",
+                "leadership"
+              ],
+              "effect": {
+                "npc": {
+                  "chloe": {
+                    "trust": 5,
+                    "motivation": 6
+                  },
+                  "karim": {
+                    "motivation": 3
+                  }
+                },
+                "flags": [
+                  "well_briefed"
+                ]
+              }
+            },
+            {
+              "text": "« Faites-le simplement, on verra bien. »",
+              "next": "n3",
+              "points": -2,
+              "effect": {
+                "npc": {
+                  "chloe": {
+                    "trust": -3,
+                    "motivation": -4
+                  }
+                }
+              }
+            },
+            {
+              "text": "« Montrez-moi tout avant de diffuser. »",
+              "next": "n4",
+              "points": 0,
+              "effect": {
+                "npc": {
+                  "chloe": {
+                    "motivation": -2
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "n2": {
+          "speaker": "chloe",
+          "text": "D'accord. Je prépare un plan et je vous le montre mercredi.",
+          "emotion": "happy",
+          "end": true
+        },
+        "n3": {
+          "speaker": "chloe",
+          "text": "D'accord… j'essaie.",
+          "emotion": "worried",
+          "end": true
+        },
+        "n4": {
+          "speaker": "chloe",
+          "text": "Très bien.",
+          "emotion": "neutral",
+          "end": true
+        }
+      }
+    }
+  },
+  "events": [],
+  "endings": [
+    {
+      "id": "e_great",
+      "title": "Un manager qui libère du temps",
+      "text": "Les rôles sont clairs, vous pilotez au lieu d'exécuter, et l'équipe grandit.",
+      "tier": "great",
+      "if": {
+        "points": ">=",
+        "value": 21
+      }
+    },
+    {
+      "id": "e_good",
+      "title": "Une délégation efficace",
+      "text": "Le chantier avance, avec quelques ajustements à prévoir.",
+      "tier": "good",
+      "if": {
+        "points": ">=",
+        "value": 13
+      }
+    },
+    {
+      "id": "e_mixed",
+      "title": "Une délégation inaboutie",
+      "text": "Les tâches sont réparties, mais le cadre manque.",
+      "tier": "mixed",
+      "if": {
+        "points": ">=",
+        "value": 5
+      }
+    },
+    {
+      "id": "e_poor",
+      "title": "Une délégation étouffante",
+      "text": "Trop de contrôle ou pas assez de cadre : la démotivation s'installe.",
+      "tier": "poor"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Déléguer un résultat",
+      "description": "Résultat, limites, moyens, point d'étape.",
+      "pros": [
+        "Autonomie",
+        "Gain de temps"
+      ],
+      "cons": [
+        "Demande un bon briefing"
+      ],
+      "risks": [
+        "Sous-estimer la difficulté"
+      ]
+    },
+    {
+      "name": "Déléguer par étapes",
+      "description": "Confier d'abord une portion, puis élargir.",
+      "pros": [
+        "Sécurisant"
+      ],
+      "cons": [
+        "Plus lent"
+      ],
+      "risks": [
+        "Peu de sens perçu"
+      ]
+    },
+    {
+      "name": "Garder le contrôle",
+      "description": "Tout piloter vous-même.",
+      "pros": [
+        "Maîtrise"
+      ],
+      "cons": [
+        "Saturation"
+      ],
+      "risks": [
+        "Dépendance de l'équipe"
+      ]
+    }
+  ],
+  "debriefNotes": [
+    {
+      "if": {
+        "done": "a_micro"
+      },
+      "text": "Valider chaque détail transforme la délégation en contrôle : définissez des critères de résultat et laissez de l'autonomie sur la méthode."
+    }
+  ],
+  "tools": [
+    "raci"
+  ],
+  "resources": [
+    "r_delegation",
+    "r_raci"
+  ],
+  "walkthroughs": {
+    "best": {
+      "name": "Matrice, répartition, briefing",
+      "steps": [
+        {
+          "action": "a_mine"
+        },
+        {
+          "action": "a_profiles"
+        },
+        {
+          "action": "a_tool_raci",
+          "toolQuality": 100
+        },
+        {
+          "action": "a_assign",
+          "assign": {
+            "t_map": "karim",
+            "t_prop": "karim",
+            "t_train": "chloe",
+            "t_validate": "emma"
+          }
+        },
+        {
+          "action": "a_brief_chloe",
+          "choices": [
+            0
+          ]
+        },
+        {
+          "action": "a_checkpoints"
+        }
+      ]
+    },
+    "poor": {
+      "name": "Micro-management",
+      "steps": [
+        {
+          "action": "a_micro"
+        }
+      ]
+    }
+  }
+}

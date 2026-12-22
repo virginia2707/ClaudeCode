@@ -1,0 +1,555 @@
+{
+  "id": "m04",
+  "world": 2,
+  "order": 4,
+  "title": "Donner un feedback constructif",
+  "difficulty": 2,
+  "minGrade": 0,
+  "intro": {
+    "scene": "openspace",
+    "lines": [
+      "Jeudi, 16 h. Lucas vient de présenter un dossier au client avec des chiffres non vérifiés.",
+      "Le client a relevé l'erreur devant tout le monde."
+    ]
+  },
+  "context": "Lucas a remis au {{client}} un chiffrage contenant une erreur. Il est compétent, apprécié, mais pressé. Vous devez lui faire un retour qui l'aide à progresser sans le braquer.",
+  "npcs": [
+    "lucas",
+    "sofia",
+    "chloe"
+  ],
+  "objectives": [
+    "Structurer un feedback avec la méthode SBI",
+    "Choisir le bon moment et le bon lieu",
+    "Équilibrer reconnaissance et axe d'amélioration"
+  ],
+  "dayGoals": [
+    "Rassembler les faits",
+    "Choisir le moment et le cadre",
+    "Délivrer un feedback construit"
+  ],
+  "time": 8,
+  "maxPoints": 20,
+  "infos": {
+    "i_facts": {
+      "label": "Les faits",
+      "text": "L'erreur vient d'un tableau de prix non mis à jour. Lucas a envoyé le chiffrage à 17 h 50 pour tenir une échéance qu'il avait promise seul.",
+      "key": true
+    },
+    "i_impact": {
+      "label": "Impact",
+      "text": "Le {{client}} a perdu en confiance : il demande une validation systématique des prochains documents.",
+      "key": true
+    },
+    "i_sofia_view": {
+      "label": "Point de vue de Sofia",
+      "text": "Lucas était déjà sous pression : il avait deux {{client}}s en même temps. Il est plutôt demandeur de retours."
+    }
+  },
+  "actions": [
+    {
+      "id": "a_mail_client",
+      "room": "office",
+      "kind": "investigate",
+      "label": "Lire le message du {{client}}",
+      "cost": 1,
+      "email": {
+        "from": "{{client}}",
+        "subject": "Erreur dans le chiffrage"
+      },
+      "reveals": [
+        "i_impact"
+      ],
+      "points": 2,
+      "tags": [
+        "performance"
+      ]
+    },
+    {
+      "id": "a_check_facts",
+      "room": "office",
+      "kind": "investigate",
+      "label": "Reconstituer les faits (historique du dossier)",
+      "cost": 1,
+      "reveals": [
+        "i_facts"
+      ],
+      "points": 2,
+      "tags": [
+        "decision"
+      ]
+    },
+    {
+      "id": "a_talk_sofia",
+      "room": "break",
+      "kind": "talk",
+      "label": "Demander à Sofia ce qu'elle a observé",
+      "cost": 1,
+      "npc": "sofia",
+      "dialogue": "d_sofia",
+      "reveals": [
+        "i_sofia_view"
+      ],
+      "tags": [
+        "emotional"
+      ]
+    },
+    {
+      "id": "a_tool_sbi",
+      "room": "training",
+      "kind": "tool",
+      "label": "Préparer votre feedback avec l'outil SBI",
+      "cost": 2,
+      "tool": {
+        "id": "sbi",
+        "minQuality": 75
+      },
+      "points": 4,
+      "tags": [
+        "communication"
+      ],
+      "effect": {
+        "flags": [
+          "sbi_ready"
+        ]
+      }
+    },
+    {
+      "id": "a_public",
+      "room": "openspace",
+      "kind": "decision",
+      "label": "Faire le retour immédiatement, devant l'open space",
+      "cost": 1,
+      "group": "when",
+      "strategy": {
+        "pros": [
+          "Réactif"
+        ],
+        "cons": [
+          "Humiliant"
+        ],
+        "risks": [
+          "Perte de confiance, mise en défense"
+        ]
+      },
+      "effect": {
+        "ind": {
+          "trust": -4,
+          "cohesion": -4
+        },
+        "npc": {
+          "lucas": {
+            "trust": -10,
+            "motivation": -8,
+            "satisfaction": -8
+          },
+          "sofia": {
+            "trust": -2
+          },
+          "chloe": {
+            "trust": -2
+          }
+        },
+        "memory": [
+          {
+            "npc": "lucas",
+            "text": "Recadré en public devant l'équipe.",
+            "valence": -1
+          }
+        ],
+        "delayed": [
+          {
+            "inDays": 2,
+            "label": "Lucas évite désormais de partager ses doutes : une autre erreur passe inaperçue.",
+            "effect": {
+              "ind": {
+                "quality": -4,
+                "customerSatisfaction": -3
+              }
+            }
+          }
+        ]
+      },
+      "points": -3,
+      "tags": [
+        "communication"
+      ]
+    },
+    {
+      "id": "a_private",
+      "room": "meeting",
+      "kind": "decision",
+      "label": "Proposer un entretien privé en fin de journée",
+      "cost": 1,
+      "group": "when",
+      "strategy": {
+        "pros": [
+          "Respect",
+          "Écoute possible"
+        ],
+        "cons": [
+          "Attendre un peu"
+        ],
+        "risks": [
+          "Si trop tardif, l'événement s'efface"
+        ]
+      },
+      "effect": {
+        "npc": {
+          "lucas": {
+            "trust": 2
+          }
+        },
+        "flags": [
+          "private_slot"
+        ]
+      },
+      "points": 2,
+      "tags": [
+        "emotional"
+      ]
+    },
+    {
+      "id": "a_feedback",
+      "room": "meeting",
+      "kind": "talk",
+      "label": "Mener l'entretien de feedback",
+      "cost": 2,
+      "npc": "lucas",
+      "dialogue": "d_lucas",
+      "availableIf": {
+        "done": "a_private"
+      },
+      "lockedHint": "Proposez d'abord un entretien privé.",
+      "tags": [
+        "communication",
+        "emotional",
+        "leadership"
+      ]
+    }
+  ],
+  "dialogues": {
+    "d_sofia": {
+      "id": "d_sofia",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "sofia",
+          "text": "Lucas se sent déjà mal, je crois. Il a travaillé tard hier. Il aime qu'on lui parle franchement, mais pas devant les autres.",
+          "emotion": "worried",
+          "choices": [
+            {
+              "text": "« Merci. Je vais lui parler en privé et rester factuel. »",
+              "next": "n2",
+              "points": 2,
+              "tags": [
+                "emotional"
+              ],
+              "effect": {
+                "npc": {
+                  "sofia": {
+                    "trust": 3
+                  }
+                }
+              }
+            },
+            {
+              "text": "« S'il aime la franchise, je serai direct. »",
+              "next": "n2",
+              "points": 0
+            }
+          ]
+        },
+        "n2": {
+          "speaker": "narrator",
+          "text": "Sofia hoche la tête.",
+          "end": true
+        }
+      }
+    },
+    "d_lucas": {
+      "id": "d_lucas",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "lucas",
+          "text": "Je sais pourquoi vous me demandez de venir. J'ai fait une erreur. Je me sens nul.",
+          "emotion": "upset",
+          "choices": [
+            {
+              "text": "« Merci d'en parler. Le {{client}} a relevé une erreur dans le chiffrage envoyé à 17 h 50 jeudi. Elle a ébranlé sa confiance. Qu'est-ce qui s'est passé de ton côté ? »",
+              "next": "n2a",
+              "points": 4,
+              "tags": [
+                "communication"
+              ],
+              "effect": {
+                "npc": {
+                  "lucas": {
+                    "trust": 5
+                  }
+                }
+              }
+            },
+            {
+              "text": "« Tu es toujours trop pressé, il faut que ça change. »",
+              "next": "n2b",
+              "points": -3,
+              "effect": {
+                "npc": {
+                  "lucas": {
+                    "trust": -6,
+                    "motivation": -5
+                  }
+                }
+              }
+            },
+            {
+              "text": "« On ne s'attarde pas là-dessus, mais fais attention. »",
+              "next": "n2c",
+              "points": -1
+            }
+          ]
+        },
+        "n2a": {
+          "speaker": "lucas",
+          "text": "J'avais promis le document pour hier soir. Je n'ai pas osé dire que je n'avais pas le temps de tout vérifier.",
+          "emotion": "worried",
+          "choices": [
+            {
+              "text": "« Que pourrait-on faire pour que tu puisses me prévenir avant de promettre une date ? »",
+              "next": "n3a",
+              "points": 4,
+              "tags": [
+                "leadership",
+                "communication"
+              ],
+              "effect": {
+                "npc": {
+                  "lucas": {
+                    "trust": 4,
+                    "motivation": 4
+                  }
+                },
+                "flags": [
+                  "lucas_plan"
+                ]
+              }
+            },
+            {
+              "text": "« À l'avenir, tu me soumets tous les chiffrages. »",
+              "next": "n3b",
+              "points": 1,
+              "effect": {
+                "npc": {
+                  "lucas": {
+                    "motivation": -3
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "n2b": {
+          "speaker": "lucas",
+          "text": "Vous ne savez pas ce qui s'est passé.",
+          "emotion": "angry",
+          "effect": {
+            "memory": [
+              {
+                "npc": "lucas",
+                "text": "Jugé sur sa personnalité plutôt que sur les faits.",
+                "valence": -1
+              }
+            ]
+          },
+          "end": true
+        },
+        "n2c": {
+          "speaker": "lucas",
+          "text": "D'accord.",
+          "emotion": "upset",
+          "end": true
+        },
+        "n3a": {
+          "speaker": "lucas",
+          "text": "Je préviendrai dès que je vois un risque, et je vérifierai les tableaux de prix avant d'envoyer. Merci de m'avoir écouté.",
+          "emotion": "happy",
+          "end": true
+        },
+        "n3b": {
+          "speaker": "lucas",
+          "text": "Très bien.",
+          "emotion": "upset",
+          "end": true
+        }
+      }
+    }
+  },
+  "events": [
+    {
+      "id": "ev_client",
+      "if": {
+        "all": [
+          {
+            "time": "<=",
+            "value": 2
+          },
+          {
+            "not": {
+              "done": "a_private"
+            }
+          },
+          {
+            "not": {
+              "done": "a_public"
+            }
+          }
+        ]
+      },
+      "title": "Le client relance",
+      "text": "Le {{client}} relance : il attend une réponse concrète. Il faut décider comment parler à Lucas.",
+      "effect": {
+        "ind": {
+          "customerSatisfaction": -2
+        }
+      }
+    }
+  ],
+  "endings": [
+    {
+      "id": "e_great",
+      "title": "Un feedback qui fait grandir",
+      "text": "Lucas repart avec des faits, du soutien et un plan d'action. La confiance est renforcée.",
+      "tier": "great",
+      "if": {
+        "points": ">=",
+        "value": 16
+      }
+    },
+    {
+      "id": "e_good",
+      "title": "Un feedback utile",
+      "text": "Le message est passé, avec un peu de tension.",
+      "tier": "good",
+      "if": {
+        "points": ">=",
+        "value": 10
+      }
+    },
+    {
+      "id": "e_mixed",
+      "title": "Un feedback maladroit",
+      "text": "Le contenu était juste, la forme moins.",
+      "tier": "mixed",
+      "if": {
+        "points": ">=",
+        "value": 4
+      }
+    },
+    {
+      "id": "e_poor",
+      "title": "Un feedback contre-productif",
+      "text": "Lucas s'est refermé : le prochain retour sera plus difficile.",
+      "tier": "poor"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Entretien privé SBI",
+      "description": "Faits, impact, suite, en tête à tête.",
+      "pros": [
+        "Respect",
+        "Efficace"
+      ],
+      "cons": [
+        "Demande de la préparation"
+      ],
+      "risks": [
+        "Trop tardif si repoussé"
+      ]
+    },
+    {
+      "name": "Feedback à chaud",
+      "description": "Le retour immédiat, court, en aparté.",
+      "pros": [
+        "Réactif"
+      ],
+      "cons": [
+        "Émotion encore vive"
+      ],
+      "risks": [
+        "Réaction défensive"
+      ]
+    },
+    {
+      "name": "Feedback écrit",
+      "description": "Un mail factuel.",
+      "pros": [
+        "Trace écrite"
+      ],
+      "cons": [
+        "Froid, ton mal perçu"
+      ],
+      "risks": [
+        "Mauvaise interprétation"
+      ]
+    }
+  ],
+  "debriefNotes": [
+    {
+      "if": {
+        "done": "a_public"
+      },
+      "text": "Un recadrage en public peut coûter durablement la confiance : privilégiez toujours un cadre privé pour un retour correctif."
+    }
+  ],
+  "tools": [
+    "sbi"
+  ],
+  "resources": [
+    "r_sbi",
+    "r_listening"
+  ],
+  "walkthroughs": {
+    "best": {
+      "name": "Faits, SBI, privé",
+      "steps": [
+        {
+          "action": "a_check_facts"
+        },
+        {
+          "action": "a_mail_client"
+        },
+        {
+          "action": "a_talk_sofia",
+          "choices": [
+            0
+          ]
+        },
+        {
+          "action": "a_tool_sbi",
+          "toolQuality": 100
+        },
+        {
+          "action": "a_private"
+        },
+        {
+          "action": "a_feedback",
+          "choices": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "poor": {
+      "name": "En public",
+      "steps": [
+        {
+          "action": "a_public"
+        }
+      ]
+    }
+  }
+}

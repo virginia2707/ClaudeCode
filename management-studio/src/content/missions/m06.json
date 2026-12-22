@@ -1,0 +1,596 @@
+{
+  "id": "m06",
+  "world": 3,
+  "order": 6,
+  "title": "Accompagner un collaborateur démotivé",
+  "difficulty": 2,
+  "minGrade": 1,
+  "intro": {
+    "scene": "hr",
+    "lines": [
+      "Mercredi. Karim est arrivé en retard deux fois cette semaine et n'a rien dit en réunion.",
+      "Pourtant, c'est l'un des plus expérimentés de l'équipe."
+    ]
+  },
+  "context": "Karim semble s'être retiré : moins d'initiatives, plus de silences. Avant de conclure quoi que ce soit, vous devez comprendre ce qui a changé, puis l'accompagner.",
+  "npcs": [
+    "karim",
+    "emma",
+    "chloe"
+  ],
+  "objectives": [
+    "Observer les faits avant d'interpréter",
+    "Conduire un entretien d'accompagnement avec la méthode GROW",
+    "Co-construire un plan d'action et un suivi"
+  ],
+  "dayGoals": [
+    "Rassembler les observations",
+    "Proposer un entretien privé",
+    "Co-construire une action"
+  ],
+  "time": 8,
+  "maxPoints": 23,
+  "infos": {
+    "i_changes": {
+      "label": "Ce qui a changé",
+      "text": "Depuis 3 mois, Karim n'est plus consulté sur les décisions qui touchent son périmètre. Son analyse de processus n'a pas eu de suite.",
+      "key": true
+    },
+    "i_chloe_mentor": {
+      "label": "Relation avec Chloé",
+      "text": "Chloé parle de Karim comme d'un mentor : il prend du temps pour lui expliquer. Il pourrait transmettre davantage.",
+      "key": true
+    },
+    "i_hr": {
+      "label": "Situation administrative",
+      "text": "Rien d'anormal sur les absences et horaires, hormis deux retards ponctuels. Aucune alerte santé ou conflit formalisé."
+    }
+  },
+  "actions": [
+    {
+      "id": "a_fulfil_followup",
+      "room": "hr",
+      "kind": "talk",
+      "label": "Recevoir Emma comme promis",
+      "cost": 1,
+      "npc": "emma",
+      "dialogue": "d_emma_followup",
+      "availableIf": {
+        "promise": "p_followup",
+        "status": "pending"
+      },
+      "lockedHint": "Aucune promesse à tenir envers Emma.",
+      "tags": [
+        "leadership",
+        "emotional"
+      ]
+    },
+    {
+      "id": "a_hr",
+      "room": "hr",
+      "kind": "investigate",
+      "label": "Consulter son dossier RH",
+      "cost": 1,
+      "reveals": [
+        "i_hr"
+      ],
+      "points": 1,
+      "tags": [
+        "performance"
+      ]
+    },
+    {
+      "id": "a_observe",
+      "room": "openspace",
+      "kind": "investigate",
+      "label": "Observer l'équipe et reconstituer les derniers mois",
+      "cost": 1,
+      "reveals": [
+        "i_changes"
+      ],
+      "points": 3,
+      "tags": [
+        "emotional",
+        "decision"
+      ]
+    },
+    {
+      "id": "a_ask_chloe",
+      "room": "break",
+      "kind": "talk",
+      "label": "Parler à Chloé de Karim",
+      "cost": 1,
+      "npc": "chloe",
+      "dialogue": "d_chloe",
+      "reveals": [
+        "i_chloe_mentor"
+      ],
+      "tags": [
+        "communication"
+      ]
+    },
+    {
+      "id": "a_assume",
+      "room": "office",
+      "kind": "decision",
+      "label": "Conclure qu'il est « juste fatigué » et attendre",
+      "cost": 1,
+      "group": "posture",
+      "strategy": {
+        "pros": [
+          "Aucun effort"
+        ],
+        "cons": [
+          "Sans information"
+        ],
+        "risks": [
+          "Désengagement durable"
+        ]
+      },
+      "effect": {
+        "ind": {
+          "motivation": -2
+        },
+        "npc": {
+          "karim": {
+            "motivation": -5,
+            "satisfaction": -4
+          }
+        }
+      },
+      "points": -2
+    },
+    {
+      "id": "a_tool_grow",
+      "room": "training",
+      "kind": "tool",
+      "label": "Préparer l'entretien avec la méthode GROW",
+      "cost": 2,
+      "tool": {
+        "id": "grow",
+        "minQuality": 75
+      },
+      "points": 3,
+      "tags": [
+        "leadership",
+        "emotional"
+      ],
+      "effect": {
+        "flags": [
+          "grow_ready"
+        ]
+      }
+    },
+    {
+      "id": "a_private",
+      "room": "hr",
+      "kind": "talk",
+      "label": "Mener l'entretien d'accompagnement",
+      "cost": 2,
+      "npc": "karim",
+      "dialogue": "d_karim",
+      "group": "posture",
+      "tags": [
+        "leadership",
+        "emotional",
+        "communication"
+      ]
+    },
+    {
+      "id": "a_plan",
+      "room": "office",
+      "kind": "decision",
+      "label": "Formaliser un plan : référent processus + temps de mentorat",
+      "cost": 1,
+      "availableIf": {
+        "done": "a_private"
+      },
+      "lockedHint": "Après l'entretien.",
+      "outcomes": [
+        {
+          "if": {
+            "flag": "karim_committed"
+          },
+          "text": "Le plan est signé par Karim. Il s'engage à partager une analyse avec Chloé chaque semaine.",
+          "effect": {
+            "ind": {
+              "motivation": 4,
+              "productivity": 3,
+              "cohesion": 3
+            },
+            "npc": {
+              "karim": {
+                "motivation": 8,
+                "trust": 5,
+                "satisfaction": 6
+              },
+              "chloe": {
+                "motivation": 4
+              }
+            },
+            "promise": {
+              "id": "p_karim_review",
+              "npc": "karim",
+              "text": "faire un point d'étape dans une semaine",
+              "inDays": 4
+            },
+            "delayed": [
+              {
+                "inDays": 3,
+                "label": "Karim a réussi à simplifier deux étapes du processus : gain de temps visible.",
+                "effect": {
+                  "ind": {
+                    "productivity": 5,
+                    "quality": 3
+                  }
+                }
+              }
+            ]
+          },
+          "points": 5
+        },
+        {
+          "text": "Le plan est écrit, mais Karim n'y adhère pas vraiment.",
+          "effect": {
+            "ind": {
+              "motivation": 1
+            }
+          },
+          "points": 1
+        }
+      ],
+      "tags": [
+        "performance",
+        "leadership"
+      ]
+    }
+  ],
+  "dialogues": {
+    "d_emma_followup": {
+      "id": "d_emma_followup",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "emma",
+          "text": "Merci de m'avoir reçue. Après l'annonce, je voulais vous dire que je reste engagée, mais je veux comprendre comment sera répartie la charge.",
+          "emotion": "neutral",
+          "choices": [
+            {
+              "text": "« Je vous propose un point hebdomadaire pour ajuster la charge. »",
+              "next": "n2",
+              "points": 3,
+              "tags": [
+                "leadership"
+              ],
+              "effect": {
+                "npc": {
+                  "emma": {
+                    "trust": 4,
+                    "satisfaction": 4,
+                    "workload": -5
+                  }
+                },
+                "fulfil": [
+                  "p_followup"
+                ]
+              }
+            },
+            {
+              "text": "« Je vous remercie, nous verrons. »",
+              "next": "n2",
+              "points": 0,
+              "effect": {
+                "fulfil": [
+                  "p_followup"
+                ]
+              }
+            }
+          ]
+        },
+        "n2": {
+          "speaker": "narrator",
+          "text": "Emma repart rassurée.",
+          "end": true
+        }
+      }
+    },
+    "d_chloe": {
+      "id": "d_chloe",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "chloe",
+          "text": "Karim m'a beaucoup appris. Je crois qu'il est triste de ne plus être sollicité. Il m'a dit une fois qu'on ne lui demandait plus son avis.",
+          "emotion": "worried",
+          "effect": {
+            "flags": [
+              "chloe_hint"
+            ]
+          },
+          "end": true
+        }
+      }
+    },
+    "d_karim": {
+      "id": "d_karim",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "karim",
+          "text": "Vous voulez me voir ? Si c'est pour me reprocher mes retards…",
+          "emotion": "upset",
+          "choices": [
+            {
+              "text": "« Pas du tout : je veux comprendre comment vous allez. Qu'est-ce qui a changé pour vous ces derniers mois ? »",
+              "next": "n2",
+              "points": 3,
+              "tags": [
+                "emotional"
+              ],
+              "effect": {
+                "npc": {
+                  "karim": {
+                    "trust": 4
+                  }
+                }
+              }
+            },
+            {
+              "text": "« Oui, deux retards, c'est problématique. »",
+              "next": "n2b",
+              "points": -2,
+              "effect": {
+                "npc": {
+                  "karim": {
+                    "trust": -5,
+                    "motivation": -3
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "n2": {
+          "speaker": "karim",
+          "text": "On m'a mis de côté sur les décisions. Mon analyse du processus a été ignorée. J'ai l'impression de ne plus servir à rien.",
+          "emotion": "upset",
+          "effect": {
+            "flags": [
+              "karim_opened"
+            ]
+          },
+          "choices": [
+            {
+              "text": "« Qu'aimeriez-vous atteindre dans les 3 prochains mois ? »",
+              "next": "n3",
+              "points": 3,
+              "tags": [
+                "leadership"
+              ],
+              "effect": {
+                "npc": {
+                  "karim": {
+                    "motivation": 3
+                  }
+                }
+              }
+            },
+            {
+              "text": "« Il ne faut pas le prendre comme ça. »",
+              "next": "n2b",
+              "points": -2,
+              "effect": {
+                "npc": {
+                  "karim": {
+                    "trust": -4
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "n3": {
+          "speaker": "karim",
+          "text": "Piloter l'amélioration du processus, et former Chloé sérieusement.",
+          "emotion": "neutral",
+          "choices": [
+            {
+              "text": "« Je vous propose d'être référent processus, avec un temps de mentorat. Qu'est-ce qui vous aiderait ? »",
+              "next": "n4",
+              "points": 3,
+              "tags": [
+                "leadership",
+                "delegation"
+              ],
+              "effect": {
+                "npc": {
+                  "karim": {
+                    "motivation": 6,
+                    "trust": 5
+                  }
+                },
+                "flags": [
+                  "karim_committed"
+                ]
+              }
+            },
+            {
+              "text": "« On verra plus tard. »",
+              "next": "n2b",
+              "points": -1
+            }
+          ]
+        },
+        "n4": {
+          "speaker": "karim",
+          "text": "Un peu de temps libéré sur mon planning, et un point d'étape avec vous toutes les semaines.",
+          "emotion": "happy",
+          "end": true
+        },
+        "n2b": {
+          "speaker": "karim",
+          "text": "Très bien. De toute façon…",
+          "emotion": "angry",
+          "end": true
+        }
+      }
+    }
+  },
+  "events": [
+    {
+      "id": "ev_resign",
+      "if": {
+        "all": [
+          {
+            "done": "a_assume"
+          }
+        ]
+      },
+      "title": "Signal d'alerte",
+      "text": "Karim a demandé une copie de son contrat de travail. Le désengagement s'installe.",
+      "effect": {
+        "ind": {
+          "productivity": -2
+        }
+      }
+    }
+  ],
+  "endings": [
+    {
+      "id": "e_great",
+      "title": "Un expert remobilisé",
+      "text": "Karim a retrouvé du sens, un rôle clair et une raison de s'investir.",
+      "tier": "great",
+      "if": {
+        "points": ">=",
+        "value": 18
+      }
+    },
+    {
+      "id": "e_good",
+      "title": "Une amorce positive",
+      "text": "Un dialogue est ouvert ; le plan reste à confirmer.",
+      "tier": "good",
+      "if": {
+        "points": ">=",
+        "value": 12
+      }
+    },
+    {
+      "id": "e_mixed",
+      "title": "Un dialogue partiel",
+      "text": "Vous avez ouvert la porte sans vraiment la franchir.",
+      "tier": "mixed",
+      "if": {
+        "points": ">=",
+        "value": 5
+      }
+    },
+    {
+      "id": "e_poor",
+      "title": "Un désengagement qui s'installe",
+      "text": "Karim se replie un peu plus.",
+      "tier": "poor"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Entretien GROW",
+      "description": "Exploration, options, engagement.",
+      "pros": [
+        "Autonomie de la personne"
+      ],
+      "cons": [
+        "Demande de l'écoute"
+      ],
+      "risks": [
+        "Peu efficace si pas de suite"
+      ]
+    },
+    {
+      "name": "Changement de périmètre",
+      "description": "Confier directement un rôle de référent.",
+      "pros": [
+        "Rapide"
+      ],
+      "cons": [
+        "Sans exploration"
+      ],
+      "risks": [
+        "Mauvais choix de rôle"
+      ]
+    },
+    {
+      "name": "Mobilité interne",
+      "description": "Explorer d'autres missions.",
+      "pros": [
+        "Nouvelle énergie"
+      ],
+      "cons": [
+        "Perte d'expertise"
+      ],
+      "risks": [
+        "Perçu comme une mise à l'écart"
+      ]
+    }
+  ],
+  "debriefNotes": [
+    {
+      "if": {
+        "promise": "p_followup",
+        "status": "pending"
+      },
+      "text": "Vous avez promis un entretien à Emma : ne l'oubliez pas."
+    }
+  ],
+  "tools": [
+    "grow"
+  ],
+  "resources": [
+    "r_motivation",
+    "r_grow",
+    "r_listening"
+  ],
+  "walkthroughs": {
+    "best": {
+      "name": "Comprendre puis accompagner",
+      "steps": [
+        {
+          "action": "a_fulfil_followup",
+          "choices": [
+            0
+          ]
+        },
+        {
+          "action": "a_observe"
+        },
+        {
+          "action": "a_ask_chloe"
+        },
+        {
+          "action": "a_tool_grow",
+          "toolQuality": 100
+        },
+        {
+          "action": "a_private",
+          "choices": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "action": "a_plan"
+        }
+      ]
+    },
+    "poor": {
+      "name": "Attendre",
+      "steps": [
+        {
+          "action": "a_assume"
+        }
+      ]
+    }
+  }
+}

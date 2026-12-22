@@ -1,0 +1,611 @@
+{
+  "id": "m02",
+  "world": 1,
+  "order": 2,
+  "title": "Organiser sa première réunion",
+  "difficulty": 1,
+  "minGrade": 0,
+  "intro": {
+    "scene": "meeting",
+    "lines": [
+      "Mardi matin. Jeudi à 14 h, vous réunissez l'équipe pour la première fois.",
+      "Sur la table de la salle de réunion, un paper-board vide vous attend."
+    ]
+  },
+  "context": "Vous devez remettre à plat le planning du {{projet}} avec toute l'équipe. La dernière réunion de votre prédécesseur a laissé de mauvais souvenirs : trop longue, dominée par quelques voix.",
+  "npcs": [
+    "sofia",
+    "lucas",
+    "karim",
+    "emma"
+  ],
+  "objectives": [
+    "Préparer une réunion avec un objectif, un ordre du jour et des décisions attendues",
+    "Répartir la parole",
+    "Conclure par des décisions, des responsables et un compte rendu"
+  ],
+  "dayGoals": [
+    "Préparer la réunion de jeudi",
+    "Choisir un format de réunion",
+    "Honorer vos engagements envers l'équipe"
+  ],
+  "time": 8,
+  "maxPoints": 18,
+  "infos": {
+    "i_past": {
+      "label": "Souvenir de la dernière réunion",
+      "text": "Réunion de 2 h 15, sans ordre du jour : Lucas a monopolisé la parole, Chloé n'a rien dit, aucune décision n'a été notée.",
+      "key": true
+    },
+    "i_sofia": {
+      "label": "Conseil de Sofia",
+      "text": "Sofia recommande un ordre du jour envoyé la veille, 45 minutes maximum, et un tour de table pour chacun.",
+      "key": true
+    },
+    "i_deadline": {
+      "label": "Contraintes de jeudi",
+      "text": "Emma n'est disponible que 45 minutes ; Karim souhaite aborder le sujet des processus."
+    }
+  },
+  "actions": [
+    {
+      "id": "a_mail_past",
+      "room": "office",
+      "kind": "investigate",
+      "label": "Relire le compte rendu de la dernière réunion",
+      "cost": 1,
+      "email": {
+        "from": "Archives équipe",
+        "subject": "CR réunion du mois dernier"
+      },
+      "reveals": [
+        "i_past"
+      ],
+      "points": 2,
+      "tags": [
+        "organisation"
+      ]
+    },
+    {
+      "id": "a_talk_sofia",
+      "room": "break",
+      "kind": "talk",
+      "label": "Demander conseil à Sofia",
+      "cost": 1,
+      "npc": "sofia",
+      "dialogue": "d_sofia",
+      "reveals": [
+        "i_sofia"
+      ],
+      "tags": [
+        "communication"
+      ]
+    },
+    {
+      "id": "a_agenda",
+      "room": "office",
+      "kind": "decision",
+      "label": "Préparer l'ordre du jour : objectif, 3 points, décisions attendues",
+      "cost": 1,
+      "points": 3,
+      "reveals": [
+        "i_deadline"
+      ],
+      "tags": [
+        "organisation"
+      ],
+      "strategy": {
+        "pros": [
+          "Cadre clair",
+          "Gain de temps"
+        ],
+        "cons": [
+          "Demande de la préparation"
+        ],
+        "risks": [
+          "Un ordre du jour trop chargé étouffe la discussion"
+        ]
+      },
+      "effect": {
+        "flags": [
+          "agenda_ready"
+        ]
+      }
+    },
+    {
+      "id": "a_fulfil_karim",
+      "room": "hr",
+      "kind": "talk",
+      "label": "Recevoir Karim comme promis",
+      "cost": 1,
+      "npc": "karim",
+      "dialogue": "d_karim_meeting",
+      "availableIf": {
+        "promise": "p_karim_interview",
+        "status": "pending"
+      },
+      "lockedHint": "Aucune promesse à tenir envers Karim.",
+      "effect": {
+        "fulfil": [
+          "p_karim_interview"
+        ]
+      },
+      "points": 1,
+      "tags": [
+        "leadership",
+        "emotional"
+      ]
+    },
+    {
+      "id": "a_meet_struct",
+      "room": "meeting",
+      "kind": "decision",
+      "label": "Animer la réunion : 45 min, tour de table, décisions notées",
+      "cost": 2,
+      "group": "format",
+      "availableIf": {
+        "done": "a_agenda"
+      },
+      "lockedHint": "Préparez d'abord l'ordre du jour.",
+      "strategy": {
+        "pros": [
+          "Participation équilibrée",
+          "Décisions tracées"
+        ],
+        "cons": [
+          "Demande de l'énergie d'animation"
+        ],
+        "risks": [
+          "Si vous coupez trop la parole, les gens se sentent bridés"
+        ]
+      },
+      "outcomes": [
+        {
+          "if": {
+            "all": [
+              {
+                "info": "i_sofia"
+              },
+              {
+                "info": "i_past"
+              }
+            ]
+          },
+          "text": "Chacun s'exprime, Lucas accepte le cadre, Chloé ose une question : la réunion est efficace.",
+          "effect": {
+            "ind": {
+              "cohesion": 6,
+              "productivity": 4,
+              "motivation": 3
+            },
+            "npc": {
+              "lucas": {
+                "trust": 2
+              },
+              "chloe": {
+                "motivation": 4
+              }
+            }
+          },
+          "points": 5
+        },
+        {
+          "text": "La réunion est correcte, mais vous butez sur la gestion du temps de parole.",
+          "effect": {
+            "ind": {
+              "cohesion": 3,
+              "productivity": 2
+            }
+          },
+          "points": 3
+        }
+      ],
+      "tags": [
+        "leadership",
+        "organisation"
+      ]
+    },
+    {
+      "id": "a_meet_impro",
+      "room": "meeting",
+      "kind": "decision",
+      "label": "Improviser la réunion à chaud, sans préparation",
+      "cost": 1,
+      "group": "format",
+      "strategy": {
+        "pros": [
+          "Rapide, sans préparation"
+        ],
+        "cons": [
+          "Aucun cadre"
+        ],
+        "risks": [
+          "Dérive, monopolisation de la parole, aucune décision"
+        ]
+      },
+      "effect": {
+        "ind": {
+          "cohesion": -3,
+          "productivity": -2,
+          "motivation": -3
+        },
+        "npc": {
+          "chloe": {
+            "motivation": -3
+          },
+          "emma": {
+            "satisfaction": -3
+          }
+        },
+        "delayed": [
+          {
+            "inDays": 1,
+            "label": "Les collaborateurs se plaignent d'une réunion « encore pour rien ».",
+            "effect": {
+              "ind": {
+                "motivation": -3
+              }
+            }
+          }
+        ]
+      },
+      "points": -2,
+      "tags": [
+        "organisation"
+      ]
+    },
+    {
+      "id": "a_meet_async",
+      "room": "meeting",
+      "kind": "decision",
+      "label": "Remplacer la réunion par un point écrit",
+      "cost": 1,
+      "group": "format",
+      "strategy": {
+        "pros": [
+          "Peu de temps passé",
+          "Idéal pour de l'information pure"
+        ],
+        "cons": [
+          "Peu d'échanges, pas de cohésion"
+        ],
+        "risks": [
+          "Les désaccords restent cachés"
+        ]
+      },
+      "effect": {
+        "ind": {
+          "productivity": 1,
+          "cohesion": -1
+        }
+      },
+      "points": 1,
+      "tags": [
+        "organisation"
+      ]
+    },
+    {
+      "id": "a_report",
+      "room": "office",
+      "kind": "decision",
+      "label": "Envoyer le compte rendu sous 24 h",
+      "cost": 1,
+      "availableIf": {
+        "any": [
+          {
+            "done": "a_meet_struct"
+          },
+          {
+            "done": "a_meet_impro"
+          }
+        ]
+      },
+      "lockedHint": "Après la réunion.",
+      "effect": {
+        "ind": {
+          "trust": 2,
+          "compliance": 2
+        },
+        "npc": {
+          "emma": {
+            "satisfaction": 2
+          }
+        }
+      },
+      "points": 2,
+      "tags": [
+        "organisation",
+        "communication"
+      ]
+    }
+  ],
+  "dialogues": {
+    "d_sofia": {
+      "id": "d_sofia",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "sofia",
+          "text": "Si vous voulez que ça marche : un ordre du jour la veille, 45 minutes max, et que chacun ait un temps de parole. Sinon Lucas prend toute la place — sans le vouloir.",
+          "emotion": "neutral",
+          "effect": {
+            "flags": [
+              "sofia_advice"
+            ]
+          },
+          "choices": [
+            {
+              "text": "« Merci. Voyez-vous un risque que je n'anticipe pas ? »",
+              "next": "n2",
+              "points": 2,
+              "tags": [
+                "emotional"
+              ],
+              "effect": {
+                "npc": {
+                  "sofia": {
+                    "trust": 3
+                  }
+                }
+              }
+            },
+            {
+              "text": "« Merci, je vais faire à ma façon. »",
+              "next": "n3",
+              "points": 0
+            }
+          ]
+        },
+        "n2": {
+          "speaker": "sofia",
+          "text": "Karim souhaite parler du processus. Si vous ne lui donnez pas dix minutes, il risque de se fermer.",
+          "emotion": "worried",
+          "effect": {
+            "flags": [
+              "sofia_advice"
+            ]
+          },
+          "end": true
+        },
+        "n3": {
+          "speaker": "sofia",
+          "text": "Comme vous voulez.",
+          "emotion": "neutral",
+          "effect": {
+            "flags": [
+              "sofia_advice"
+            ]
+          },
+          "end": true
+        }
+      }
+    },
+    "d_karim_meeting": {
+      "id": "d_karim_meeting",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "karim",
+          "text": "Vous avez tenu votre promesse. C'est assez rare pour être noté.",
+          "emotion": "surprised",
+          "choices": [
+            {
+              "text": "« Montrez-moi votre analyse du processus. Je veux comprendre avant de décider. »",
+              "next": "n2",
+              "points": 3,
+              "tags": [
+                "leadership",
+                "emotional"
+              ],
+              "effect": {
+                "npc": {
+                  "karim": {
+                    "trust": 6,
+                    "motivation": 6
+                  }
+                }
+              }
+            },
+            {
+              "text": "« Je n'ai que dix minutes, résumez-moi tout. »",
+              "next": "n3",
+              "points": -1,
+              "effect": {
+                "npc": {
+                  "karim": {
+                    "trust": -2
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "n2": {
+          "speaker": "karim",
+          "text": "Voilà : quatre étapes inutiles dans le circuit de validation, qui coûtent trois jours par dossier.",
+          "emotion": "happy",
+          "effect": {
+            "ind": {
+              "productivity": 2
+            },
+            "flags": [
+              "karim_idea"
+            ]
+          },
+          "end": true
+        },
+        "n3": {
+          "speaker": "karim",
+          "text": "Je vous enverrai un mail.",
+          "emotion": "upset",
+          "end": true
+        }
+      }
+    }
+  },
+  "events": [
+    {
+      "id": "ev_lucas",
+      "if": {
+        "all": [
+          {
+            "done": "a_meet_impro"
+          }
+        ]
+      },
+      "title": "Lucas reprend la main",
+      "text": "Pendant la réunion improvisée, Lucas occupe l'essentiel de la parole. Chloé n'ose rien dire.",
+      "effect": {
+        "npc": {
+          "chloe": {
+            "satisfaction": -3
+          }
+        }
+      }
+    }
+  ],
+  "endings": [
+    {
+      "id": "e_great",
+      "title": "Une réunion qui rassemble",
+      "text": "Cadre, parole partagée, décisions écrites : l'équipe a vu un manager organisé.",
+      "tier": "great",
+      "if": {
+        "points": ">=",
+        "value": 14
+      }
+    },
+    {
+      "id": "e_good",
+      "title": "Une réunion utile",
+      "text": "Le cadre était là, quelques points restent perfectibles.",
+      "tier": "good",
+      "if": {
+        "points": ">=",
+        "value": 9
+      }
+    },
+    {
+      "id": "e_mixed",
+      "title": "Une réunion moyenne",
+      "text": "Le format a limité l'effet de la réunion.",
+      "tier": "mixed",
+      "if": {
+        "points": ">=",
+        "value": 4
+      }
+    },
+    {
+      "id": "e_poor",
+      "title": "Une réunion pour rien",
+      "text": "L'équipe a perdu du temps. La prochaine réunion sera attendue au tournant.",
+      "tier": "poor"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Réunion structurée",
+      "description": "Ordre du jour + tour de table + décisions écrites.",
+      "pros": [
+        "Efficace",
+        "Équitable"
+      ],
+      "cons": [
+        "Demande de la préparation"
+      ],
+      "risks": [
+        "Trop rigide si l'équipe a besoin de libre expression"
+      ]
+    },
+    {
+      "name": "Point écrit asynchrone",
+      "description": "Envoyer une note et recueillir les retours par écrit.",
+      "pros": [
+        "Gain de temps"
+      ],
+      "cons": [
+        "Peu de lien"
+      ],
+      "risks": [
+        "Malentendus non détectés"
+      ]
+    },
+    {
+      "name": "Format court debout",
+      "description": "15 minutes debout, un sujet.",
+      "pros": [
+        "Dynamique"
+      ],
+      "cons": [
+        "Pas adapté aux sujets sensibles"
+      ],
+      "risks": [
+        "Frustration si le sujet est trop gros"
+      ]
+    }
+  ],
+  "debriefNotes": [
+    {
+      "if": {
+        "promise": "p_karim_interview",
+        "status": "broken"
+      },
+      "text": "Votre promesse d'entretien à Karim est restée lettre morte : la confiance a baissé."
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "promise": "p_karim_interview",
+            "status": "kept"
+          }
+        ]
+      },
+      "text": "Vous avez tenu votre promesse envers Karim : le capital de confiance augmente."
+    }
+  ],
+  "tools": [],
+  "resources": [
+    "r_meeting",
+    "r_listening"
+  ],
+  "walkthroughs": {
+    "best": {
+      "name": "Préparer et animer",
+      "steps": [
+        {
+          "action": "a_mail_past"
+        },
+        {
+          "action": "a_talk_sofia",
+          "choices": [
+            0
+          ]
+        },
+        {
+          "action": "a_agenda"
+        },
+        {
+          "action": "a_fulfil_karim",
+          "choices": [
+            0
+          ]
+        },
+        {
+          "action": "a_meet_struct"
+        },
+        {
+          "action": "a_report"
+        }
+      ]
+    },
+    "poor": {
+      "name": "Tout improviser",
+      "steps": [
+        {
+          "action": "a_meet_impro"
+        }
+      ]
+    }
+  }
+}

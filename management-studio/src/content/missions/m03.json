@@ -1,0 +1,506 @@
+{
+  "id": "m03",
+  "world": 1,
+  "order": 3,
+  "title": "Fixer des objectifs SMART",
+  "difficulty": 1,
+  "minGrade": 0,
+  "intro": {
+    "scene": "office",
+    "lines": [
+      "Mercredi. La direction attend des objectifs individuels pour le trimestre.",
+      "Dans les fiches actuelles : « améliorer la qualité », « être plus réactif »…"
+    ]
+  },
+  "context": "Les objectifs actuels sont vagues : impossible de savoir s'ils sont atteints. Vous devez construire des objectifs clairs, de préférence avec les intéressés.",
+  "npcs": [
+    "chloe",
+    "theo",
+    "emma"
+  ],
+  "objectives": [
+    "Reconnaître un objectif flou et le reformuler en objectif SMART",
+    "Co-construire plutôt qu'imposer",
+    "Utiliser un outil de cadrage"
+  ],
+  "dayGoals": [
+    "Comprendre les attentes de la direction",
+    "Partir d'un état des lieux chiffré",
+    "Définir des objectifs SMART pour l'équipe"
+  ],
+  "time": 8,
+  "maxPoints": 19,
+  "infos": {
+    "i_direction": {
+      "label": "Attentes de la direction",
+      "text": "La direction souhaite 3 objectifs d'équipe mesurables avant vendredi, chacun avec un responsable.",
+      "key": true
+    },
+    "i_baseline": {
+      "label": "État des lieux chiffré",
+      "text": "Délai moyen de traitement : 6 jours. Satisfaction {{client}} : 78 %. Objectif trimestre précédent non mesuré.",
+      "key": true
+    },
+    "i_chloe": {
+      "label": "Situation de Chloé",
+      "text": "Chloé ne sait pas ce qu'on attend d'elle : on lui a juste demandé « d'être plus autonome »."
+    }
+  },
+  "actions": [
+    {
+      "id": "a_mail_dir",
+      "room": "office",
+      "kind": "investigate",
+      "label": "Lire la demande de la direction",
+      "cost": 1,
+      "email": {
+        "from": "Direction",
+        "subject": "Objectifs du trimestre"
+      },
+      "reveals": [
+        "i_direction"
+      ],
+      "points": 2,
+      "tags": [
+        "strategy"
+      ]
+    },
+    {
+      "id": "a_kpi",
+      "room": "office",
+      "kind": "investigate",
+      "label": "Analyser les indicateurs actuels",
+      "cost": 1,
+      "reveals": [
+        "i_baseline"
+      ],
+      "points": 2,
+      "tags": [
+        "performance"
+      ]
+    },
+    {
+      "id": "a_talk_chloe",
+      "room": "openspace",
+      "kind": "talk",
+      "label": "Parler à Chloé de ses attentes",
+      "cost": 1,
+      "npc": "chloe",
+      "dialogue": "d_chloe",
+      "reveals": [
+        "i_chloe"
+      ],
+      "tags": [
+        "communication",
+        "leadership"
+      ]
+    },
+    {
+      "id": "a_tool_smart",
+      "room": "training",
+      "kind": "tool",
+      "label": "Formaliser un objectif avec l'outil SMART",
+      "cost": 2,
+      "tool": {
+        "id": "smart",
+        "minQuality": 80
+      },
+      "points": 4,
+      "tags": [
+        "performance",
+        "organisation"
+      ],
+      "effect": {
+        "ind": {
+          "quality": 2
+        },
+        "flags": [
+          "smart_ready"
+        ]
+      },
+      "description": "Rédigez un objectif d'équipe complet (S, M, A, R, T)."
+    },
+    {
+      "id": "a_cocreate",
+      "room": "meeting",
+      "kind": "decision",
+      "label": "Co-construire les objectifs avec chaque collaborateur",
+      "cost": 2,
+      "group": "method",
+      "strategy": {
+        "pros": [
+          "Engagement fort",
+          "Objectifs réalistes"
+        ],
+        "cons": [
+          "Demande du temps"
+        ],
+        "risks": [
+          "Peut diluer l'ambition si pas cadré"
+        ]
+      },
+      "outcomes": [
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "smart_ready"
+              },
+              {
+                "info": "i_baseline"
+              }
+            ]
+          },
+          "text": "Les objectifs sont précis, chiffrés, partagés. L'équipe se les approprie.",
+          "effect": {
+            "ind": {
+              "motivation": 5,
+              "productivity": 4,
+              "trust": 3
+            },
+            "npc": {
+              "chloe": {
+                "motivation": 6,
+                "trust": 4
+              },
+              "theo": {
+                "motivation": 4
+              }
+            },
+            "delayed": [
+              {
+                "inDays": 2,
+                "label": "Les objectifs clairs facilitent le suivi : la productivité progresse.",
+                "effect": {
+                  "ind": {
+                    "productivity": 4,
+                    "quality": 3
+                  }
+                }
+              }
+            ]
+          },
+          "points": 6
+        },
+        {
+          "text": "La co-construction est bien reçue, mais sans cadre SMART ni données, les objectifs restent flous.",
+          "effect": {
+            "ind": {
+              "motivation": 3,
+              "trust": 2
+            }
+          },
+          "points": 2
+        }
+      ],
+      "tags": [
+        "leadership",
+        "delegation"
+      ]
+    },
+    {
+      "id": "a_impose",
+      "room": "office",
+      "kind": "decision",
+      "label": "Envoyer des objectifs par mail, sans échange",
+      "cost": 1,
+      "group": "method",
+      "strategy": {
+        "pros": [
+          "Très rapide"
+        ],
+        "cons": [
+          "Aucune appropriation"
+        ],
+        "risks": [
+          "Résistance passive, objectifs contournés"
+        ]
+      },
+      "effect": {
+        "ind": {
+          "motivation": -3,
+          "trust": -3
+        },
+        "npc": {
+          "chloe": {
+            "motivation": -4
+          },
+          "theo": {
+            "motivation": -3,
+            "trust": -2
+          },
+          "emma": {
+            "satisfaction": -2
+          }
+        },
+        "delayed": [
+          {
+            "inDays": 2,
+            "label": "Les objectifs imposés sont peu suivis : la direction relève des écarts.",
+            "effect": {
+              "ind": {
+                "reputation": -3,
+                "productivity": -2
+              }
+            }
+          }
+        ]
+      },
+      "points": -2,
+      "tags": [
+        "decision"
+      ]
+    },
+    {
+      "id": "a_prio_emma",
+      "room": "office",
+      "kind": "decision",
+      "label": "Clarifier avec Emma ses trois priorités, comme promis",
+      "cost": 1,
+      "npc": "emma",
+      "availableIf": {
+        "promise": "p_emma_priorities",
+        "status": "pending"
+      },
+      "lockedHint": "Aucune promesse à tenir envers Emma sur ce sujet.",
+      "effect": {
+        "ind": {
+          "productivity": 1
+        },
+        "npc": {
+          "emma": {
+            "workload": -4,
+            "satisfaction": 3
+          }
+        },
+        "fulfil": [
+          "p_emma_priorities"
+        ]
+      },
+      "points": 2,
+      "tags": [
+        "organisation",
+        "leadership"
+      ]
+    },
+    {
+      "id": "a_vague",
+      "room": "office",
+      "kind": "decision",
+      "label": "Reprendre les objectifs actuels (« améliorer la qualité »)",
+      "cost": 1,
+      "group": "method",
+      "strategy": {
+        "pros": [
+          "Aucun travail"
+        ],
+        "cons": [
+          "Pas mesurable"
+        ],
+        "risks": [
+          "Aucune preuve de résultat"
+        ]
+      },
+      "effect": {
+        "ind": {
+          "reputation": -2
+        }
+      },
+      "points": -1
+    }
+  ],
+  "dialogues": {
+    "d_chloe": {
+      "id": "d_chloe",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "chloe",
+          "text": "On m'a dit d'être « plus autonome », mais je ne sais pas ce que ça veut dire concrètement.",
+          "emotion": "worried",
+          "effect": {
+            "flags": [
+              "chloe_vague"
+            ]
+          },
+          "choices": [
+            {
+              "text": "« Prenons un exemple : sur quelle tâche voudriez-vous être autonome d'ici 3 mois ? »",
+              "next": "n2",
+              "points": 3,
+              "tags": [
+                "leadership",
+                "communication"
+              ],
+              "effect": {
+                "npc": {
+                  "chloe": {
+                    "trust": 4,
+                    "motivation": 4
+                  }
+                }
+              }
+            },
+            {
+              "text": "« Vous verrez avec l'expérience. »",
+              "next": "n3",
+              "points": -1,
+              "effect": {
+                "npc": {
+                  "chloe": {
+                    "motivation": -3
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "n2": {
+          "speaker": "chloe",
+          "text": "Je voudrais gérer seule le suivi des dossiers de petite taille — avec un point hebdomadaire pour vérifier.",
+          "emotion": "happy",
+          "end": true
+        },
+        "n3": {
+          "speaker": "chloe",
+          "text": "D'accord…",
+          "emotion": "worried",
+          "end": true
+        }
+      }
+    }
+  },
+  "events": [],
+  "endings": [
+    {
+      "id": "e_great",
+      "title": "Des objectifs qui guident",
+      "text": "Les objectifs sont clairs, chiffrés et partagés. Chacun sait ce qu'on attend de lui.",
+      "tier": "great",
+      "if": {
+        "points": ">=",
+        "value": 15
+      }
+    },
+    {
+      "id": "e_good",
+      "title": "Des objectifs corrects",
+      "text": "Les objectifs existent mais manquent de précision ou d'appropriation.",
+      "tier": "good",
+      "if": {
+        "points": ">=",
+        "value": 10
+      }
+    },
+    {
+      "id": "e_mixed",
+      "title": "Des objectifs en demi-teinte",
+      "text": "Le format est trop approximatif pour piloter.",
+      "tier": "mixed",
+      "if": {
+        "points": ">=",
+        "value": 4
+      }
+    },
+    {
+      "id": "e_poor",
+      "title": "Des objectifs inutilisables",
+      "text": "Imposés ou flous, ils ne serviront pas.",
+      "tier": "poor"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Co-construction",
+      "description": "Définir ensemble des objectifs SMART.",
+      "pros": [
+        "Engagement"
+      ],
+      "cons": [
+        "Plus long"
+      ],
+      "risks": [
+        "Dérive sans cadre"
+      ]
+    },
+    {
+      "name": "Cadrage direct SMART",
+      "description": "Rédiger les objectifs puis les présenter.",
+      "pros": [
+        "Rapide, précis"
+      ],
+      "cons": [
+        "Moins d'appropriation"
+      ],
+      "risks": [
+        "Perçu comme imposé"
+      ]
+    },
+    {
+      "name": "Objectifs d'équipe seulement",
+      "description": "Un objectif collectif avant les individuels.",
+      "pros": [
+        "Cohésion"
+      ],
+      "cons": [
+        "Peu de responsabilisation individuelle"
+      ],
+      "risks": [
+        "Effet passager"
+      ]
+    }
+  ],
+  "debriefNotes": [
+    {
+      "if": {
+        "not": {
+          "flag": "smart_ready"
+        }
+      },
+      "text": "Vous n'avez pas utilisé l'outil SMART avec un niveau suffisant : essayez-le depuis la boîte à outils."
+    }
+  ],
+  "tools": [
+    "smart"
+  ],
+  "resources": [
+    "r_smart"
+  ],
+  "walkthroughs": {
+    "best": {
+      "name": "État des lieux, SMART, co-construction",
+      "steps": [
+        {
+          "action": "a_mail_dir"
+        },
+        {
+          "action": "a_kpi"
+        },
+        {
+          "action": "a_talk_chloe",
+          "choices": [
+            0
+          ]
+        },
+        {
+          "action": "a_tool_smart",
+          "toolQuality": 100
+        },
+        {
+          "action": "a_prio_emma"
+        },
+        {
+          "action": "a_cocreate"
+        }
+      ]
+    },
+    "poor": {
+      "name": "Imposer",
+      "steps": [
+        {
+          "action": "a_impose"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,473 @@
+{
+  "id": "m08",
+  "world": 5,
+  "order": 8,
+  "title": "Gérer les urgences",
+  "difficulty": 2,
+  "minGrade": 1,
+  "intro": {
+    "scene": "office",
+    "lines": [
+      "Mardi, 8 h 30. Votre messagerie affiche 23 messages non lus.",
+      "Un incident {{client}} est signalé, le démarcheur rappelle pour la troisième fois et on vous réclame des affiches."
+    ]
+  },
+  "context": "Les demandes s'empilent. Vous ne pourrez pas tout traiter aujourd'hui : il faut distinguer l'urgent de l'important, protéger ce qui compte et déléguer ce qui peut l'être.",
+  "npcs": [
+    "theo",
+    "sofia",
+    "chloe",
+    "emma"
+  ],
+  "objectives": [
+    "Prioriser avec la matrice d'Eisenhower",
+    "Résoudre l'urgence qui menace le résultat",
+    "Déléguer en tenant compte de la charge et des compétences"
+  ],
+  "dayGoals": [
+    "Identifier ce qui est vraiment critique",
+    "Traiter l'incident",
+    "Répartir le reste sans surcharger"
+  ],
+  "time": 8,
+  "maxPoints": 25,
+  "infos": {
+    "i_inbox": {
+      "label": "Boîte de réception",
+      "text": "Six demandes sont en attente : un incident {{client}}, la revue trimestrielle, un démarcheur, des mails d'information, le suivi de Chloé, des affiches.",
+      "key": true
+    },
+    "i_critical": {
+      "label": "Incident critique",
+      "text": "Un lot destiné au {{client}} est bloqué : sans décision avant 15 h, la livraison de demain est manquée.",
+      "key": true
+    },
+    "i_capacity": {
+      "label": "Capacités disponibles",
+      "text": "Théo : 60 % de charge, Sofia : 55 %, Chloé : 40 %. Emma est déjà très sollicitée.",
+      "key": true
+    }
+  },
+  "actions": [
+    {
+      "id": "a_inbox",
+      "room": "office",
+      "kind": "investigate",
+      "label": "Parcourir la boîte de réception",
+      "cost": 1,
+      "email": {
+        "from": "Plusieurs expéditeurs",
+        "subject": "23 messages non lus"
+      },
+      "reveals": [
+        "i_inbox",
+        "i_critical"
+      ],
+      "points": 2,
+      "tags": [
+        "organisation"
+      ]
+    },
+    {
+      "id": "a_capacity",
+      "room": "office",
+      "kind": "investigate",
+      "label": "Vérifier la charge de l'équipe",
+      "cost": 1,
+      "reveals": [
+        "i_capacity"
+      ],
+      "points": 2,
+      "tags": [
+        "delegation",
+        "performance"
+      ]
+    },
+    {
+      "id": "a_tool_eisen",
+      "room": "training",
+      "kind": "tool",
+      "label": "Classer les demandes avec la matrice d'Eisenhower",
+      "cost": 1,
+      "tool": {
+        "id": "eisenhower",
+        "minQuality": 80,
+        "data": {
+          "tasks": [
+            {
+              "id": "t1",
+              "label": "Incident {{client}} : livraison bloquée, échéance à 15 h",
+              "urgent": true,
+              "important": true
+            },
+            {
+              "id": "t2",
+              "label": "Préparer la revue trimestrielle (dans 10 jours)",
+              "urgent": false,
+              "important": true
+            },
+            {
+              "id": "t3",
+              "label": "Répondre à un démarcheur qui rappelle chaque heure",
+              "urgent": true,
+              "important": false
+            },
+            {
+              "id": "t4",
+              "label": "Trier les mails d'information non prioritaires",
+              "urgent": false,
+              "important": false
+            },
+            {
+              "id": "t5",
+              "label": "Entretien de suivi avec Chloé (prévu cette semaine)",
+              "urgent": false,
+              "important": true
+            },
+            {
+              "id": "t6",
+              "label": "Imprimer des affiches pour la salle de pause (demande pour aujourd'hui)",
+              "urgent": true,
+              "important": false
+            }
+          ]
+        }
+      },
+      "points": 4,
+      "tags": [
+        "organisation",
+        "decision"
+      ],
+      "effect": {
+        "flags": [
+          "prio_ready"
+        ]
+      }
+    },
+    {
+      "id": "a_fix_client",
+      "room": "office",
+      "kind": "decision",
+      "label": "Traiter vous-même l'incident {{client}}",
+      "cost": 2,
+      "availableIf": {
+        "info": "i_critical"
+      },
+      "lockedHint": "Parcourez d'abord la boîte de réception.",
+      "outcomes": [
+        {
+          "if": {
+            "flag": "prio_ready"
+          },
+          "text": "Concentré sur l'essentiel, vous débloquez la livraison avant 15 h. Le {{client}} est rassuré.",
+          "effect": {
+            "ind": {
+              "customerSatisfaction": 6,
+              "finance": 3,
+              "reputation": 2
+            }
+          },
+          "points": 5
+        },
+        {
+          "text": "Vous réglez l'incident, mais en y arrivant dispersé, vous perdez un temps précieux et la livraison est limite.",
+          "effect": {
+            "ind": {
+              "customerSatisfaction": 2
+            }
+          },
+          "points": 2
+        }
+      ],
+      "tags": [
+        "decision"
+      ]
+    },
+    {
+      "id": "a_assign",
+      "room": "office",
+      "kind": "assign",
+      "label": "Répartir les autres demandes",
+      "cost": 1,
+      "assign": {
+        "tasks": [
+          {
+            "id": "t_report",
+            "label": "Préparer le plan de la revue trimestrielle",
+            "load": 1,
+            "skill": "analysis",
+            "difficulty": 2
+          },
+          {
+            "id": "t_supplier",
+            "label": "Répondre au démarcheur et filtrer ses demandes",
+            "load": 1,
+            "skill": "client",
+            "difficulty": 1
+          },
+          {
+            "id": "t_posters",
+            "label": "Imprimer les affiches",
+            "load": 1,
+            "skill": "organisation",
+            "difficulty": 1
+          },
+          {
+            "id": "t_triage",
+            "label": "Trier les mails d'information",
+            "load": 1,
+            "skill": "organisation",
+            "difficulty": 1
+          }
+        ],
+        "candidates": [
+          "emma",
+          "theo",
+          "sofia",
+          "chloe",
+          "player"
+        ]
+      },
+      "tags": [
+        "delegation"
+      ]
+    },
+    {
+      "id": "a_postpone",
+      "room": "office",
+      "kind": "decision",
+      "label": "Reporter explicitement ce qui n'est ni urgent ni important et prévenir les demandeurs",
+      "cost": 1,
+      "outcomes": [
+        {
+          "if": {
+            "flag": "prio_ready"
+          },
+          "text": "Les demandeurs comprennent : vous avez protégé votre temps sans les laisser sans réponse.",
+          "effect": {
+            "ind": {
+              "trust": 2,
+              "compliance": 2
+            }
+          },
+          "points": 3
+        },
+        {
+          "text": "Vous reportez un peu au hasard : un demandeur s'agace.",
+          "effect": {
+            "ind": {
+              "trust": -1
+            }
+          },
+          "points": 0
+        }
+      ],
+      "tags": [
+        "organisation",
+        "communication"
+      ]
+    },
+    {
+      "id": "a_everything",
+      "room": "office",
+      "kind": "decision",
+      "label": "Tout traiter vous-même, en commençant par les mails",
+      "cost": 2,
+      "group": "approach",
+      "strategy": {
+        "pros": [
+          "Aucun risque apparent"
+        ],
+        "cons": [
+          "Aucune priorisation"
+        ],
+        "risks": [
+          "L'urgent est traité trop tard, épuisement"
+        ]
+      },
+      "effect": {
+        "ind": {
+          "customerSatisfaction": -5,
+          "workload": 4,
+          "quality": -2
+        },
+        "delayed": [
+          {
+            "inDays": 1,
+            "label": "Le {{client}} déplore la livraison manquée.",
+            "effect": {
+              "ind": {
+                "customerSatisfaction": -5,
+                "reputation": -3
+              }
+            }
+          }
+        ]
+      },
+      "points": -3
+    }
+  ],
+  "dialogues": {},
+  "events": [
+    {
+      "id": "ev_2pm",
+      "if": {
+        "all": [
+          {
+            "time": "<=",
+            "value": 1
+          },
+          {
+            "not": {
+              "done": "a_fix_client"
+            }
+          }
+        ]
+      },
+      "title": "14 h : le {{client}} appelle",
+      "text": "Le {{client}} appelle : l'échéance de 15 h approche.",
+      "effect": {
+        "ind": {
+          "customerSatisfaction": -3
+        }
+      }
+    }
+  ],
+  "endings": [
+    {
+      "id": "e_great",
+      "title": "Cap tenu",
+      "text": "Vous avez traité l'essentiel, protégé votre temps et réparti sans surcharger.",
+      "tier": "great",
+      "if": {
+        "points": ">=",
+        "value": 20
+      }
+    },
+    {
+      "id": "e_good",
+      "title": "Journée maîtrisée",
+      "text": "L'urgence est traitée, quelques arbitrages perfectibles.",
+      "tier": "good",
+      "if": {
+        "points": ">=",
+        "value": 13
+      }
+    },
+    {
+      "id": "e_mixed",
+      "title": "Journée subie",
+      "text": "Vous avez tenu à l'arraché, avec des dégâts collatéraux.",
+      "tier": "mixed",
+      "if": {
+        "points": ">=",
+        "value": 5
+      }
+    },
+    {
+      "id": "e_poor",
+      "title": "Débordé",
+      "text": "Les urgences vous ont submergé.",
+      "tier": "poor"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Eisenhower puis délégation",
+      "description": "Classer, traiter l'urgent important, déléguer l'urgent peu important.",
+      "pros": [
+        "Clarté",
+        "Charge répartie"
+      ],
+      "cons": [
+        "Demande un peu de préparation"
+      ],
+      "risks": [
+        "Délégation mal calibrée"
+      ]
+    },
+    {
+      "name": "Time-boxing",
+      "description": "Réserver des plages fixes pour les mails et les urgences.",
+      "pros": [
+        "Protège le temps"
+      ],
+      "cons": [
+        "Rigide"
+      ],
+      "risks": [
+        "Réactivité faible"
+      ]
+    },
+    {
+      "name": "Tout traiter en direct",
+      "description": "Traiter par ordre d'arrivée.",
+      "pros": [
+        "Simple"
+      ],
+      "cons": [
+        "Aucune priorisation"
+      ],
+      "risks": [
+        "Retard sur l'essentiel"
+      ]
+    }
+  ],
+  "debriefNotes": [
+    {
+      "if": {
+        "not": {
+          "flag": "prio_ready"
+        }
+      },
+      "text": "Sans matrice, vous avez priorisé « au ressenti » : refaites la classification avec l'outil."
+    }
+  ],
+  "tools": [
+    "eisenhower"
+  ],
+  "resources": [
+    "r_priorities",
+    "r_delegation"
+  ],
+  "walkthroughs": {
+    "best": {
+      "name": "Prioriser, traiter, déléguer",
+      "steps": [
+        {
+          "action": "a_inbox"
+        },
+        {
+          "action": "a_capacity"
+        },
+        {
+          "action": "a_tool_eisen",
+          "toolQuality": 100
+        },
+        {
+          "action": "a_fix_client"
+        },
+        {
+          "action": "a_assign",
+          "assign": {
+            "t_report": "emma",
+            "t_supplier": "sofia",
+            "t_posters": "chloe",
+            "t_triage": "theo"
+          }
+        },
+        {
+          "action": "a_postpone"
+        }
+      ]
+    },
+    "poor": {
+      "name": "Tout seul",
+      "steps": [
+        {
+          "action": "a_everything"
+        }
+      ]
+    }
+  }
+}

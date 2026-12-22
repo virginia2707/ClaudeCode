@@ -1,0 +1,981 @@
+{
+  "id": "m07",
+  "world": 4,
+  "order": 7,
+  "title": "Une équipe au bord de l'explosion",
+  "difficulty": 3,
+  "minGrade": 1,
+  "intro": {
+    "scene": "openspace",
+    "lines": [
+      "Lundi matin. Dans l'open space, Emma et Lucas viennent de se disputer à propos d'un projet en retard.",
+      "La direction attend les résultats avant vendredi. Un {{client}} important menace de résilier son contrat."
+    ]
+  },
+  "context": "Deux collaborateurs clés s'affrontent, plusieurs autres se taisent, la direction presse et le {{client}} s'impatiente. Vous ne pourrez pas tout traiter aujourd'hui : il faut observer, prioriser et arbitrer.",
+  "npcs": [
+    "emma",
+    "lucas",
+    "sofia",
+    "theo",
+    "chloe"
+  ],
+  "objectives": [
+    "Observer et collecter des faits avant d'agir",
+    "Distinguer le conflit de relation du problème d'organisation",
+    "Combiner des actions dans un temps limité",
+    "Négocier avec un client et avec la direction"
+  ],
+  "dayGoals": [
+    "Comprendre l'origine de la dispute",
+    "Protéger la relation avec le {{client}}",
+    "Remettre le travail en mouvement"
+  ],
+  "time": 9,
+  "maxPoints": 26,
+  "infos": {
+    "i_emma_view": {
+      "label": "Version d'Emma",
+      "text": "Emma dit avoir envoyé trois fois la liste des livrables à Lucas, qui a quand même promis au {{client}} une fonctionnalité non prévue.",
+      "key": true
+    },
+    "i_lucas_view": {
+      "label": "Version de Lucas",
+      "text": "Lucas dit que le {{client}} menaçait de partir et qu'il a dû s'engager pour le retenir : il se sent seul à porter la pression.",
+      "key": true
+    },
+    "i_tasks": {
+      "label": "Répartition actuelle",
+      "text": "Emma cumule 6 tâches, dont 3 hors de son périmètre. Lucas n'a pas accès à l'état d'avancement réel.",
+      "key": true
+    },
+    "i_deadlines": {
+      "label": "Délais et ressources",
+      "text": "Livraison vendredi. Théo est à 60 % de charge, Chloé à 40 %. Un renfort externe demande 48 h de délai.",
+      "key": true
+    },
+    "i_client": {
+      "label": "Le {{client}}",
+      "text": "Le {{client}} accepte un point d'étape mercredi si on lui propose un nouveau jalon crédible."
+    },
+    "i_sofia": {
+      "label": "Observation de Sofia",
+      "text": "Le conflit dure depuis trois semaines ; il s'est aggravé quand les priorités ont changé sans explication."
+    }
+  },
+  "actions": [
+    {
+      "id": "a_mail_client",
+      "room": "office",
+      "kind": "investigate",
+      "label": "Lire le message du {{client}}",
+      "cost": 1,
+      "email": {
+        "from": "{{client}}",
+        "subject": "Dernier avertissement avant résiliation"
+      },
+      "reveals": [
+        "i_client"
+      ],
+      "points": 1,
+      "tags": [
+        "negotiation"
+      ]
+    },
+    {
+      "id": "a_mail_dir",
+      "room": "office",
+      "kind": "investigate",
+      "label": "Lire la notification urgente de la direction",
+      "cost": 1,
+      "email": {
+        "from": "Direction",
+        "subject": "Résultats attendus vendredi"
+      },
+      "effect": {
+        "flags": [
+          "dir_notified"
+        ]
+      },
+      "points": 0
+    },
+    {
+      "id": "a_projects",
+      "room": "office",
+      "kind": "investigate",
+      "label": "Examiner la répartition des tâches",
+      "cost": 1,
+      "reveals": [
+        "i_tasks"
+      ],
+      "points": 3,
+      "tags": [
+        "organisation",
+        "decision"
+      ]
+    },
+    {
+      "id": "a_deadlines",
+      "room": "office",
+      "kind": "investigate",
+      "label": "Consulter délais et ressources disponibles",
+      "cost": 1,
+      "reveals": [
+        "i_deadlines"
+      ],
+      "points": 2,
+      "tags": [
+        "organisation"
+      ]
+    },
+    {
+      "id": "a_talk_emma",
+      "room": "openspace",
+      "kind": "talk",
+      "label": "Parler individuellement à Emma",
+      "cost": 1,
+      "npc": "emma",
+      "dialogue": "d_emma",
+      "reveals": [
+        "i_emma_view"
+      ],
+      "tags": [
+        "emotional",
+        "communication"
+      ]
+    },
+    {
+      "id": "a_talk_lucas",
+      "room": "openspace",
+      "kind": "talk",
+      "label": "Parler individuellement à Lucas",
+      "cost": 1,
+      "npc": "lucas",
+      "dialogue": "d_lucas",
+      "reveals": [
+        "i_lucas_view"
+      ],
+      "tags": [
+        "emotional",
+        "communication"
+      ]
+    },
+    {
+      "id": "a_talk_sofia",
+      "room": "break",
+      "kind": "talk",
+      "label": "Demander à Sofia ce qu’elle a observé",
+      "cost": 1,
+      "npc": "sofia",
+      "dialogue": "d_sofia",
+      "reveals": [
+        "i_sofia"
+      ],
+      "tags": [
+        "emotional"
+      ]
+    },
+    {
+      "id": "a_meeting_now",
+      "room": "meeting",
+      "kind": "decision",
+      "label": "Organiser immédiatement une réunion de crise avec les deux",
+      "cost": 1,
+      "group": "conflict",
+      "strategy": {
+        "pros": [
+          "Rapide, montre que vous agissez"
+        ],
+        "cons": [
+          "Sans préparation, risque d'escalade"
+        ],
+        "risks": [
+          "Conflit relancé devant témoins"
+        ]
+      },
+      "outcomes": [
+        {
+          "if": {
+            "all": [
+              {
+                "info": "i_emma_view"
+              },
+              {
+                "info": "i_lucas_view"
+              }
+            ]
+          },
+          "text": "Chacun a déjà été entendu : la réunion permet de nommer les faits sans accusations.",
+          "effect": {
+            "ind": {
+              "cohesion": 3,
+              "productivity": 2
+            },
+            "npc": {
+              "emma": {
+                "trust": 2
+              },
+              "lucas": {
+                "trust": 2
+              }
+            }
+          },
+          "points": 3
+        },
+        {
+          "text": "Sans avoir entendu chacun, la réunion tourne à l'affrontement : ils se coupent la parole.",
+          "effect": {
+            "ind": {
+              "cohesion": -6,
+              "trust": -3,
+              "motivation": -4
+            },
+            "npc": {
+              "emma": {
+                "trust": -4,
+                "satisfaction": -4
+              },
+              "lucas": {
+                "trust": -4,
+                "satisfaction": -4
+              }
+            },
+            "rel": [
+              {
+                "a": "emma",
+                "b": "lucas",
+                "delta": -10
+              }
+            ]
+          },
+          "points": -3
+        }
+      ],
+      "tags": [
+        "conflict"
+      ]
+    },
+    {
+      "id": "a_mediation",
+      "room": "meeting",
+      "kind": "decision",
+      "label": "Organiser une médiation structurée (cadre, faits, besoins, accord)",
+      "cost": 2,
+      "group": "conflict",
+      "availableIf": {
+        "all": [
+          {
+            "done": "a_talk_emma"
+          },
+          {
+            "done": "a_talk_lucas"
+          }
+        ]
+      },
+      "lockedHint": "Entendez d'abord Emma et Lucas séparément.",
+      "strategy": {
+        "pros": [
+          "Traite la cause de la relation",
+          "Crée un accord concret"
+        ],
+        "cons": [
+          "Demande du temps"
+        ],
+        "risks": [
+          "Échec si l'un des deux n'a pas été écouté avant"
+        ]
+      },
+      "outcomes": [
+        {
+          "if": {
+            "all": [
+              {
+                "info": "i_tasks"
+              },
+              {
+                "flag": "emma_heard"
+              },
+              {
+                "flag": "lucas_heard"
+              }
+            ]
+          },
+          "text": "La médiation révèle que le vrai problème est l'organisation : ils conviennent d'un point quotidien de 10 minutes, et d'un circuit d'information partagé.",
+          "effect": {
+            "ind": {
+              "cohesion": 8,
+              "trust": 4,
+              "productivity": 4
+            },
+            "npc": {
+              "emma": {
+                "trust": 5,
+                "satisfaction": 5
+              },
+              "lucas": {
+                "trust": 5,
+                "satisfaction": 5
+              }
+            },
+            "delayed": [
+              {
+                "inDays": 2,
+                "label": "Le point quotidien Emma-Lucas fonctionne : moins d'erreurs de communication.",
+                "effect": {
+                  "ind": {
+                    "quality": 4,
+                    "customerSatisfaction": 3,
+                    "cohesion": 3
+                  }
+                }
+              }
+            ],
+            "rel": [
+              {
+                "a": "emma",
+                "b": "lucas",
+                "delta": 18
+              }
+            ]
+          },
+          "points": 6
+        },
+        {
+          "text": "La médiation désamorce la tension, mais sans comprendre l'origine organisationnelle, le conflit pourrait revenir.",
+          "effect": {
+            "ind": {
+              "cohesion": 3
+            },
+            "rel": [
+              {
+                "a": "emma",
+                "b": "lucas",
+                "delta": 6
+              }
+            ]
+          },
+          "points": 3
+        }
+      ],
+      "tags": [
+        "conflict",
+        "leadership"
+      ]
+    },
+    {
+      "id": "a_reorg",
+      "room": "openspace",
+      "kind": "assign",
+      "label": "Réorganiser les responsabilités (répartition des tâches)",
+      "cost": 2,
+      "assign": {
+        "tasks": [
+          {
+            "id": "t1",
+            "label": "Planning et livrables du projet",
+            "load": 2,
+            "skill": "organisation",
+            "difficulty": 3,
+            "critical": true
+          },
+          {
+            "id": "t2",
+            "label": "Relation et jalons avec le {{client}}",
+            "load": 2,
+            "skill": "client",
+            "difficulty": 3,
+            "critical": true
+          },
+          {
+            "id": "t3",
+            "label": "Recettes et tests de qualité",
+            "load": 1,
+            "skill": "technical",
+            "difficulty": 2
+          },
+          {
+            "id": "t4",
+            "label": "Reporting vers la direction",
+            "load": 1,
+            "skill": "analysis",
+            "difficulty": 2
+          }
+        ],
+        "candidates": [
+          "emma",
+          "lucas",
+          "theo",
+          "chloe",
+          "sofia",
+          "player"
+        ]
+      },
+      "tags": [
+        "delegation",
+        "organisation"
+      ],
+      "description": "Répartissez les 4 tâches entre l'équipe (ou prenez-en vous-même, au prix de votre temps)."
+    },
+    {
+      "id": "a_resources",
+      "room": "direction",
+      "kind": "decision",
+      "label": "Demander des ressources supplémentaires à la direction",
+      "cost": 1,
+      "group": "resources",
+      "strategy": {
+        "pros": [
+          "Soulage la charge"
+        ],
+        "cons": [
+          "Délai de 48 h"
+        ],
+        "risks": [
+          "Refus si pas de dossier solide"
+        ]
+      },
+      "outcomes": [
+        {
+          "if": {
+            "all": [
+              {
+                "info": "i_tasks"
+              },
+              {
+                "info": "i_deadlines"
+              }
+            ]
+          },
+          "text": "Votre dossier est précis : la direction accorde un renfort externe dès mercredi.",
+          "effect": {
+            "ind": {
+              "productivity": 4,
+              "reputation": 3
+            },
+            "npc": {
+              "emma": {
+                "workload": -10
+              }
+            }
+          },
+          "points": 4
+        },
+        {
+          "text": "Votre demande est trop floue : la direction la reporte.",
+          "effect": {
+            "ind": {
+              "reputation": -2
+            }
+          },
+          "points": -1
+        }
+      ],
+      "tags": [
+        "negotiation",
+        "strategy"
+      ]
+    },
+    {
+      "id": "a_negotiate",
+      "room": "direction",
+      "kind": "decision",
+      "label": "Négocier un nouveau délai avec le {{client}}",
+      "cost": 1,
+      "group": "client",
+      "availableIf": {
+        "info": "i_client"
+      },
+      "lockedHint": "Lisez d'abord le message du {{client}}.",
+      "strategy": {
+        "pros": [
+          "Retire la pression"
+        ],
+        "cons": [
+          "Peut dégrader l'image"
+        ],
+        "risks": [
+          "Le client peut refuser"
+        ]
+      },
+      "outcomes": [
+        {
+          "if": {
+            "info": "i_deadlines"
+          },
+          "text": "Vous proposez un jalon crédible mercredi : le {{client}} accepte un point d'étape et décale la date.",
+          "effect": {
+            "ind": {
+              "customerSatisfaction": 6,
+              "reputation": 3
+            },
+            "delayed": [
+              {
+                "inDays": 2,
+                "label": "Le {{client}} est satisfait du jalon de mercredi.",
+                "effect": {
+                  "ind": {
+                    "customerSatisfaction": 4,
+                    "finance": 3
+                  }
+                }
+              }
+            ]
+          },
+          "points": 4
+        },
+        {
+          "text": "Sans connaître vos ressources, votre proposition semble peu crédible. Le {{client}} reste sceptique.",
+          "effect": {
+            "ind": {
+              "customerSatisfaction": -2
+            }
+          },
+          "points": 1
+        }
+      ],
+      "tags": [
+        "negotiation"
+      ]
+    },
+    {
+      "id": "a_take_over",
+      "room": "openspace",
+      "kind": "decision",
+      "label": "Reprendre personnellement une partie du projet",
+      "cost": 2,
+      "group": "resources",
+      "strategy": {
+        "pros": [
+          "Débloque rapidement"
+        ],
+        "cons": [
+          "Vous prend du temps"
+        ],
+        "risks": [
+          "Effet 'pompier' répété"
+        ]
+      },
+      "effect": {
+        "ind": {
+          "productivity": 3,
+          "workload": -3
+        },
+        "npc": {
+          "emma": {
+            "workload": -6
+          }
+        }
+      },
+      "points": 2,
+      "tags": [
+        "decision"
+      ]
+    }
+  ],
+  "dialogues": {
+    "d_emma": {
+      "id": "d_emma",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "emma",
+          "text": "Je ne vous demande pas de prendre parti. Mais j'ai envoyé trois fois la liste des livrables. Lucas a quand même promis une fonction que nous n'avons pas prévue.",
+          "emotion": "upset",
+          "choices": [
+            {
+              "text": "« Je comprends votre frustration. Qu'est-ce qui vous aiderait à ne plus vous retrouver dans cette situation ? »",
+              "next": "n2",
+              "points": 3,
+              "tags": [
+                "emotional"
+              ],
+              "effect": {
+                "npc": {
+                  "emma": {
+                    "trust": 4
+                  }
+                },
+                "flags": [
+                  "emma_heard"
+                ]
+              }
+            },
+            {
+              "text": "« Vous deviez le relancer, c'est votre rôle. »",
+              "next": "n3",
+              "points": -2,
+              "effect": {
+                "npc": {
+                  "emma": {
+                    "trust": -5,
+                    "satisfaction": -4
+                  }
+                },
+                "flags": [
+                  "emma_heard"
+                ]
+              }
+            },
+            {
+              "text": "« Je vais régler ça. Je prends le dossier. »",
+              "next": "n4",
+              "points": 0,
+              "effect": {
+                "flags": [
+                  "emma_heard"
+                ]
+              }
+            }
+          ]
+        },
+        "n2": {
+          "speaker": "emma",
+          "text": "Un circuit d'information clair, et que les engagements pris vers l'extérieur passent par moi avant.",
+          "emotion": "neutral",
+          "effect": {
+            "flags": [
+              "emma_needs_circuit"
+            ]
+          },
+          "end": true
+        },
+        "n3": {
+          "speaker": "emma",
+          "text": "Je fais déjà tout ça. Merci pour le soutien.",
+          "emotion": "angry",
+          "end": true
+        },
+        "n4": {
+          "speaker": "emma",
+          "text": "D'accord, si vous le dites.",
+          "emotion": "neutral",
+          "end": true
+        }
+      }
+    },
+    "d_lucas": {
+      "id": "d_lucas",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "lucas",
+          "text": "Le client allait partir. J'ai dû m'engager. Personne ne voit la pression que j'ai, moi.",
+          "emotion": "upset",
+          "choices": [
+            {
+              "text": "« Je vois que vous vous sentez seul sur ce sujet. Qu'avez-vous besoin de savoir pour annoncer des dates fiables ? »",
+              "next": "n2",
+              "points": 3,
+              "tags": [
+                "emotional"
+              ],
+              "effect": {
+                "npc": {
+                  "lucas": {
+                    "trust": 4
+                  }
+                },
+                "flags": [
+                  "lucas_heard"
+                ]
+              }
+            },
+            {
+              "text": "« On ne s'engage pas sans valider. C'est une faute. »",
+              "next": "n3",
+              "points": -2,
+              "effect": {
+                "npc": {
+                  "lucas": {
+                    "trust": -5,
+                    "motivation": -4
+                  }
+                },
+                "flags": [
+                  "lucas_heard"
+                ]
+              }
+            },
+            {
+              "text": "« Je suis désolé de la situation. »",
+              "next": "n4",
+              "points": 0,
+              "effect": {
+                "flags": [
+                  "lucas_heard"
+                ]
+              }
+            }
+          ]
+        },
+        "n2": {
+          "speaker": "lucas",
+          "text": "Voir l'état réel d'avancement, et être prévenu quand quelque chose glisse.",
+          "emotion": "neutral",
+          "effect": {
+            "flags": [
+              "lucas_needs_visibility"
+            ]
+          },
+          "end": true
+        },
+        "n3": {
+          "speaker": "lucas",
+          "text": "Très bien.",
+          "emotion": "angry",
+          "end": true
+        },
+        "n4": {
+          "speaker": "lucas",
+          "text": "Merci. Ça ne change pas grand-chose, mais merci.",
+          "emotion": "neutral",
+          "end": true
+        }
+      }
+    },
+    "d_sofia": {
+      "id": "d_sofia",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "sofia",
+          "text": "Le conflit couve depuis trois semaines. Ça s'est aggravé quand les priorités ont changé sans que personne n'explique pourquoi.",
+          "emotion": "worried",
+          "effect": {
+            "flags": [
+              "sofia_obs"
+            ]
+          },
+          "end": true
+        }
+      }
+    }
+  },
+  "events": [
+    {
+      "id": "ev_dir_pressure",
+      "if": {
+        "all": [
+          {
+            "time": "<=",
+            "value": 3
+          },
+          {
+            "not": {
+              "done": "a_resources"
+            }
+          },
+          {
+            "not": {
+              "done": "a_take_over"
+            }
+          }
+        ]
+      },
+      "title": "La direction relance",
+      "text": "La direction demande un point avant ce soir : où en est-on pour vendredi ?",
+      "effect": {
+        "ind": {
+          "reputation": -2
+        }
+      }
+    },
+    {
+      "id": "ev_silent",
+      "if": {
+        "all": [
+          {
+            "not": {
+              "done": "a_talk_sofia"
+            }
+          },
+          {
+            "time": "<=",
+            "value": 2
+          }
+        ]
+      },
+      "title": "Un collaborateur se tait",
+      "text": "Théo glisse qu'il aurait des choses à dire mais que « personne ne demande ». Vous n'avez pas eu le temps de l'entendre.",
+      "effect": {
+        "npc": {
+          "theo": {
+            "satisfaction": -3
+          }
+        }
+      }
+    }
+  ],
+  "endings": [
+    {
+      "id": "e_great",
+      "title": "Un conflit transformé en organisation",
+      "text": "Vous avez séparé conflit et organisation, négocié délais et ressources, et remis l'équipe en mouvement.",
+      "tier": "great",
+      "if": {
+        "points": ">=",
+        "value": 21
+      }
+    },
+    {
+      "id": "e_good",
+      "title": "La tempête passe",
+      "text": "La crise est contenue, des fragilités subsistent.",
+      "tier": "good",
+      "if": {
+        "points": ">=",
+        "value": 14
+      }
+    },
+    {
+      "id": "e_mixed",
+      "title": "Un équilibre précaire",
+      "text": "Le feu couve encore. Les causes de fond n'ont pas toutes été traitées.",
+      "tier": "mixed",
+      "if": {
+        "points": ">=",
+        "value": 7
+      }
+    },
+    {
+      "id": "e_poor",
+      "title": "L'explosion",
+      "text": "Les tensions se sont aggravées et le {{client}} s'inquiète.",
+      "tier": "poor"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Médiation après entretiens individuels",
+      "description": "Entendre séparément, puis réunir avec un cadre.",
+      "pros": [
+        "Traite la relation et l'organisation"
+      ],
+      "cons": [
+        "Plus long"
+      ],
+      "risks": [
+        "Si l'un n'a pas été écouté, échec"
+      ]
+    },
+    {
+      "name": "Réorganisation immédiate",
+      "description": "Clarifier les rôles sans médiation.",
+      "pros": [
+        "Rapide"
+      ],
+      "cons": [
+        "Le conflit relationnel subsiste"
+      ],
+      "risks": [
+        "Réapparition des tensions"
+      ]
+    },
+    {
+      "name": "Prise en main personnelle",
+      "description": "Reprendre vous-même le projet.",
+      "pros": [
+        "Débloque"
+      ],
+      "cons": [
+        "Vous épuise, ne règle rien"
+      ],
+      "risks": [
+        "Dépendance de l'équipe"
+      ]
+    },
+    {
+      "name": "Négocier d'abord à l'externe",
+      "description": "Demander un délai au client avant de traiter l'interne.",
+      "pros": [
+        "Retire la pression"
+      ],
+      "cons": [
+        "Ne traite pas la cause"
+      ],
+      "risks": [
+        "Crédibilité si promesse non tenue"
+      ]
+    }
+  ],
+  "debriefNotes": [
+    {
+      "if": {
+        "all": [
+          {
+            "done": "a_meeting_now"
+          },
+          {
+            "not": {
+              "done": "a_mediation"
+            }
+          }
+        ]
+      },
+      "text": "Réunir les deux sans préparation relance souvent le conflit : écoutez d'abord chacun individuellement."
+    },
+    {
+      "if": {
+        "not": {
+          "info": "i_tasks"
+        }
+      },
+      "text": "Vous n'avez pas examiné la répartition des tâches : la cause organisationnelle du conflit vous a échappé."
+    }
+  ],
+  "tools": [],
+  "resources": [
+    "r_mediation",
+    "r_listening",
+    "r_delegation",
+    "r_priorities"
+  ],
+  "walkthroughs": {
+    "best": {
+      "name": "Investiguer, médiation, ressources, client",
+      "steps": [
+        {
+          "action": "a_projects"
+        },
+        {
+          "action": "a_deadlines"
+        },
+        {
+          "action": "a_talk_emma",
+          "choices": [
+            0
+          ]
+        },
+        {
+          "action": "a_talk_lucas",
+          "choices": [
+            0
+          ]
+        },
+        {
+          "action": "a_mediation"
+        },
+        {
+          "action": "a_resources"
+        },
+        {
+          "action": "a_mail_client"
+        },
+        {
+          "action": "a_negotiate"
+        }
+      ]
+    },
+    "poor": {
+      "name": "Réunion immédiate",
+      "steps": [
+        {
+          "action": "a_meeting_now"
+        },
+        {
+          "action": "a_take_over"
+        }
+      ]
+    }
+  }
+}

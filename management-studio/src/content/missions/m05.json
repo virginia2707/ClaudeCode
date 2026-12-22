@@ -1,0 +1,484 @@
+{
+  "id": "m05",
+  "world": 2,
+  "order": 5,
+  "title": "Annoncer une décision difficile",
+  "difficulty": 2,
+  "minGrade": 1,
+  "intro": {
+    "scene": "direction",
+    "lines": [
+      "Lundi, 9 h. La direction vous reçoit.",
+      "« Le budget est réduit. Les primes de fin de trimestre sont gelées, et la date de livraison est avancée. Annoncez-le à l'équipe cette semaine. »"
+    ]
+  },
+  "context": "Vous devez annoncer à l'équipe le gel des primes et un nouveau délai. Vous ne pouvez pas négocier la décision, mais vous pouvez choisir comment l'annoncer et ce que vous mettez en place.",
+  "npcs": [
+    "emma",
+    "theo",
+    "chloe",
+    "karim"
+  ],
+  "objectives": [
+    "Annoncer clairement une décision non négociable",
+    "Accueillir les réactions sans les minimiser",
+    "Identifier ce qui reste négociable"
+  ],
+  "dayGoals": [
+    "Comprendre les marges de manœuvre",
+    "Préparer l'annonce",
+    "Annoncer et accompagner"
+  ],
+  "time": 8,
+  "maxPoints": 17,
+  "infos": {
+    "i_margin": {
+      "label": "Marges de manœuvre",
+      "text": "Le gel des primes est décidé. En revanche, la direction accepte un étalement du planning sur 2 jours supplémentaires et une prime « projet » en cas de réussite.",
+      "key": true
+    },
+    "i_team_mood": {
+      "label": "Climat dans l'équipe",
+      "text": "Des rumeurs circulent déjà. Emma craint un surcroît de charge ; Théo s'inquiète du planning.",
+      "key": true
+    },
+    "i_rules": {
+      "label": "Cadre interne",
+      "text": "Toute modification de rémunération doit être annoncée par écrit, avec la date d'effet."
+    }
+  },
+  "actions": [
+    {
+      "id": "a_see_dir",
+      "room": "direction",
+      "kind": "talk",
+      "label": "Demander à la direction ce qui reste négociable",
+      "cost": 1,
+      "dialogue": "d_dir",
+      "reveals": [
+        "i_margin"
+      ],
+      "tags": [
+        "negotiation"
+      ]
+    },
+    {
+      "id": "a_rules",
+      "room": "office",
+      "kind": "investigate",
+      "label": "Relire le cadre interne sur les annonces de rémunération",
+      "cost": 1,
+      "reveals": [
+        "i_rules"
+      ],
+      "points": 1,
+      "tags": [
+        "decision"
+      ]
+    },
+    {
+      "id": "a_sense",
+      "room": "openspace",
+      "kind": "investigate",
+      "label": "Prendre le pouls de l'équipe",
+      "cost": 1,
+      "reveals": [
+        "i_team_mood"
+      ],
+      "points": 2,
+      "tags": [
+        "emotional"
+      ]
+    },
+    {
+      "id": "a_prepare",
+      "room": "office",
+      "kind": "decision",
+      "label": "Préparer l'annonce : message clé, pourquoi, ce qui est négociable, suite",
+      "cost": 1,
+      "points": 3,
+      "tags": [
+        "communication"
+      ],
+      "effect": {
+        "flags": [
+          "prepared"
+        ]
+      }
+    },
+    {
+      "id": "a_announce",
+      "room": "meeting",
+      "kind": "decision",
+      "label": "Annoncer à toute l'équipe, en direct, avec temps de questions",
+      "cost": 2,
+      "group": "mode",
+      "availableIf": {
+        "done": "a_prepare"
+      },
+      "lockedHint": "Préparez d'abord le message.",
+      "strategy": {
+        "pros": [
+          "Transparence",
+          "Équité"
+        ],
+        "cons": [
+          "Réactions à chaud"
+        ],
+        "risks": [
+          "Émotions fortes si mal préparé"
+        ]
+      },
+      "outcomes": [
+        {
+          "if": {
+            "all": [
+              {
+                "info": "i_margin"
+              },
+              {
+                "info": "i_team_mood"
+              }
+            ]
+          },
+          "text": "Vous annoncez clairement, reconnaissez la déception, et proposez ce que vous avez pu obtenir. L'équipe est déçue mais respecte la démarche.",
+          "effect": {
+            "ind": {
+              "trust": 4,
+              "motivation": -2,
+              "cohesion": 3
+            },
+            "npc": {
+              "emma": {
+                "trust": 3
+              },
+              "theo": {
+                "trust": 3
+              }
+            }
+          },
+          "points": 6
+        },
+        {
+          "if": {
+            "info": "i_margin"
+          },
+          "text": "L'annonce est claire, mais vous avez été surpris par certaines réactions.",
+          "effect": {
+            "ind": {
+              "trust": 1,
+              "motivation": -4
+            }
+          },
+          "points": 3
+        },
+        {
+          "text": "Sans contreparties ni écoute préalable, l'annonce passe très mal.",
+          "effect": {
+            "ind": {
+              "trust": -4,
+              "motivation": -8,
+              "cohesion": -4
+            },
+            "npc": {
+              "emma": {
+                "motivation": -6
+              },
+              "theo": {
+                "motivation": -5
+              },
+              "karim": {
+                "trust": -4
+              }
+            }
+          },
+          "points": -1
+        }
+      ],
+      "tags": [
+        "communication",
+        "leadership"
+      ]
+    },
+    {
+      "id": "a_mail_only",
+      "room": "office",
+      "kind": "decision",
+      "label": "Annoncer par mail pour éviter les débats",
+      "cost": 1,
+      "group": "mode",
+      "strategy": {
+        "pros": [
+          "Rapide"
+        ],
+        "cons": [
+          "Impersonnel"
+        ],
+        "risks": [
+          "Sentiment d'être traité sans égards, rumeurs"
+        ]
+      },
+      "effect": {
+        "ind": {
+          "trust": -5,
+          "motivation": -6,
+          "cohesion": -3
+        },
+        "npc": {
+          "emma": {
+            "satisfaction": -5
+          },
+          "karim": {
+            "trust": -5
+          },
+          "chloe": {
+            "motivation": -3
+          }
+        },
+        "memory": [
+          {
+            "npc": "emma",
+            "text": "A appris le gel des primes par mail.",
+            "valence": -1
+          }
+        ],
+        "delayed": [
+          {
+            "inDays": 2,
+            "label": "L'annonce par mail alimente la méfiance : rumeurs et demandes d'explication.",
+            "effect": {
+              "ind": {
+                "trust": -3,
+                "motivation": -3
+              }
+            }
+          }
+        ]
+      },
+      "points": -3,
+      "tags": [
+        "communication"
+      ]
+    },
+    {
+      "id": "a_follow",
+      "room": "openspace",
+      "kind": "decision",
+      "label": "Proposer des entretiens individuels après l'annonce",
+      "cost": 1,
+      "availableIf": {
+        "any": [
+          {
+            "done": "a_announce"
+          },
+          {
+            "done": "a_mail_only"
+          }
+        ]
+      },
+      "lockedHint": "Après l'annonce.",
+      "effect": {
+        "ind": {
+          "trust": 3,
+          "motivation": 2
+        },
+        "npc": {
+          "emma": {
+            "trust": 3
+          },
+          "chloe": {
+            "satisfaction": 3
+          }
+        },
+        "promise": {
+          "id": "p_followup",
+          "npc": "emma",
+          "text": "vous recevoir en entretien individuel",
+          "inDays": 2
+        }
+      },
+      "points": 3,
+      "tags": [
+        "emotional",
+        "leadership"
+      ]
+    }
+  ],
+  "dialogues": {
+    "d_dir": {
+      "id": "d_dir",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "direction",
+          "text": "La décision est actée. Dites-moi ce dont vous avez besoin pour l'annoncer.",
+          "emotion": "neutral",
+          "choices": [
+            {
+              "text": "« Y a-t-il une marge sur le planning ou une contrepartie possible ? »",
+              "next": "n2",
+              "points": 3,
+              "tags": [
+                "negotiation"
+              ],
+              "effect": {
+                "ind": {
+                  "reputation": 1
+                }
+              }
+            },
+            {
+              "text": "« Je m'en occupe, merci. »",
+              "next": "n3",
+              "points": 0
+            }
+          ]
+        },
+        "n2": {
+          "speaker": "direction",
+          "text": "Deux jours de souplesse sur le planning et une prime « projet » si la livraison est tenue. Rien sur les primes trimestrielles.",
+          "emotion": "neutral",
+          "effect": {
+            "flags": [
+              "got_margin"
+            ]
+          },
+          "end": true
+        },
+        "n3": {
+          "speaker": "direction",
+          "text": "Très bien. Soyez clair.",
+          "emotion": "neutral",
+          "end": true
+        }
+      }
+    }
+  },
+  "events": [],
+  "endings": [
+    {
+      "id": "e_great",
+      "title": "Une annonce respectée",
+      "text": "Vous avez annoncé avec clarté et obtenu des contreparties : déçu, mais l'équipe vous fait confiance.",
+      "tier": "great",
+      "if": {
+        "points": ">=",
+        "value": 14
+      }
+    },
+    {
+      "id": "e_good",
+      "title": "Une annonce acceptable",
+      "text": "Le message est passé, avec des tensions modérées.",
+      "tier": "good",
+      "if": {
+        "points": ">=",
+        "value": 9
+      }
+    },
+    {
+      "id": "e_mixed",
+      "title": "Une annonce difficile",
+      "text": "L'équipe a vécu la décision comme subie.",
+      "tier": "mixed",
+      "if": {
+        "points": ">=",
+        "value": 3
+      }
+    },
+    {
+      "id": "e_poor",
+      "title": "Une annonce mal vécue",
+      "text": "La forme a aggravé la décision : confiance abîmée.",
+      "tier": "poor"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Annonce en réunion",
+      "description": "Message clair, temps de questions, suite.",
+      "pros": [
+        "Transparence"
+      ],
+      "cons": [
+        "Réactions à chaud"
+      ],
+      "risks": [
+        "Émotions"
+      ]
+    },
+    {
+      "name": "Annonces individuelles",
+      "description": "Rencontrer chacun avant l'annonce collective.",
+      "pros": [
+        "Personnalisé"
+      ],
+      "cons": [
+        "Long"
+      ],
+      "risks": [
+        "Fuites, inégalité d'information"
+      ]
+    },
+    {
+      "name": "Annonce par mail",
+      "description": "Écrit uniquement.",
+      "pros": [
+        "Rapide"
+      ],
+      "cons": [
+        "Froid"
+      ],
+      "risks": [
+        "Perte de confiance"
+      ]
+    }
+  ],
+  "debriefNotes": [
+    {
+      "if": {
+        "not": {
+          "flag": "got_margin"
+        }
+      },
+      "text": "Vous n'avez pas exploré les marges de manœuvre auprès de la direction : une contrepartie peut changer la réception."
+    }
+  ],
+  "tools": [],
+  "resources": [
+    "r_announce"
+  ],
+  "walkthroughs": {
+    "best": {
+      "name": "Négocier, préparer, annoncer",
+      "steps": [
+        {
+          "action": "a_see_dir",
+          "choices": [
+            0
+          ]
+        },
+        {
+          "action": "a_sense"
+        },
+        {
+          "action": "a_prepare"
+        },
+        {
+          "action": "a_announce"
+        },
+        {
+          "action": "a_follow"
+        }
+      ]
+    },
+    "poor": {
+      "name": "Par mail",
+      "steps": [
+        {
+          "action": "a_mail_only"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,843 @@
+{
+  "id": "m01",
+  "world": 1,
+  "order": 1,
+  "title": "Prendre en charge une nouvelle équipe",
+  "difficulty": 1,
+  "minGrade": 0,
+  "intro": {
+    "scene": "office",
+    "lines": [
+      "Lundi, 8 h 45. Vous poussez la porte de votre nouveau bureau.",
+      "Une pile de dossiers, un écran qui clignote, et derrière la vitre, {{equipe}} vous observe en silence."
+    ]
+  },
+  "context": "Vous reprenez {{equipe}} après le départ de votre prédécesseur. Le {{projet}} a pris deux semaines de retard. Personne ne sait encore comment vous allez travailler.",
+  "npcs": [
+    "emma",
+    "lucas",
+    "karim"
+  ],
+  "objectives": [
+    "Comprendre une situation avant d'agir",
+    "Construire sa crédibilité par l'écoute et des engagements tenus",
+    "Choisir une posture de départ cohérente avec les informations disponibles"
+  ],
+  "dayGoals": [
+    "Prendre connaissance de la passation",
+    "Rencontrer au moins deux collaborateurs",
+    "Annoncer votre posture à l'équipe"
+  ],
+  "time": 8,
+  "maxPoints": 17,
+  "infos": {
+    "i_handover": {
+      "label": "Note de passation",
+      "text": "Le {{projet}} a 2 semaines de retard. Emma porte l'essentiel du travail. Karim a demandé un entretien individuel resté sans réponse depuis un mois.",
+      "key": true
+    },
+    "i_load": {
+      "label": "Charge de l'équipe",
+      "text": "Le tableau de bord indique une charge élevée pour Emma (72/100) et une motivation moyenne à surveiller chez Karim.",
+      "key": true
+    },
+    "i_emma": {
+      "label": "Besoin d'Emma",
+      "text": "Emma demande des priorités claires : trois sujets lui sont réclamés en même temps."
+    },
+    "i_karim": {
+      "label": "Besoin de Karim",
+      "text": "Karim a proposé il y a 3 mois une amélioration de processus restée sans réponse. Il attend de la reconnaissance, pas un favoritisme.",
+      "key": true
+    },
+    "i_lucas": {
+      "label": "Attente de Lucas",
+      "text": "Lucas veut pouvoir annoncer des délais fiables aux {{client}}s et être consulté avant les engagements."
+    }
+  },
+  "actions": [
+    {
+      "id": "a_handover",
+      "room": "office",
+      "kind": "investigate",
+      "label": "Lire la note de passation",
+      "cost": 1,
+      "email": {
+        "from": "Ancien manager",
+        "subject": "Passation : points d'attention"
+      },
+      "reveals": [
+        "i_handover"
+      ],
+      "points": 2,
+      "tags": [
+        "organisation"
+      ],
+      "description": "Le courrier laissé par votre prédécesseur."
+    },
+    {
+      "id": "a_kpi",
+      "room": "office",
+      "kind": "investigate",
+      "label": "Consulter les indicateurs de l'équipe",
+      "cost": 1,
+      "reveals": [
+        "i_load"
+      ],
+      "points": 2,
+      "tags": [
+        "performance"
+      ],
+      "description": "Tableau de bord charge / motivation."
+    },
+    {
+      "id": "a_talk_emma",
+      "room": "openspace",
+      "kind": "talk",
+      "label": "Parler à Emma",
+      "cost": 1,
+      "npc": "emma",
+      "dialogue": "d_emma",
+      "reveals": [
+        "i_emma"
+      ],
+      "tags": [
+        "communication",
+        "emotional"
+      ]
+    },
+    {
+      "id": "a_talk_karim",
+      "room": "openspace",
+      "kind": "talk",
+      "label": "Parler à Karim",
+      "cost": 1,
+      "npc": "karim",
+      "dialogue": "d_karim",
+      "reveals": [
+        "i_karim"
+      ],
+      "tags": [
+        "emotional",
+        "leadership"
+      ]
+    },
+    {
+      "id": "a_talk_lucas",
+      "room": "break",
+      "kind": "talk",
+      "label": "Discuter avec Lucas à la salle de pause",
+      "cost": 1,
+      "npc": "lucas",
+      "dialogue": "d_lucas",
+      "reveals": [
+        "i_lucas"
+      ],
+      "tags": [
+        "communication"
+      ]
+    },
+    {
+      "id": "a_promise",
+      "room": "openspace",
+      "kind": "decision",
+      "label": "Promettre à Karim un entretien de fond sous 2 jours",
+      "cost": 1,
+      "npc": "karim",
+      "description": "Un engagement personnel : il compte, il sera suivi.",
+      "availableIf": {
+        "done": "a_talk_karim"
+      },
+      "lockedHint": "Parlez d'abord à Karim.",
+      "effect": {
+        "npc": {
+          "karim": {
+            "trust": 6,
+            "satisfaction": 4
+          }
+        },
+        "memory": [
+          {
+            "npc": "karim",
+            "text": "A obtenu la promesse d'un entretien de fond.",
+            "valence": 1
+          }
+        ],
+        "promise": {
+          "id": "p_karim_interview",
+          "npc": "karim",
+          "text": "un entretien de fond sur ses propositions",
+          "inDays": 2
+        }
+      },
+      "points": 2,
+      "tags": [
+        "leadership"
+      ],
+      "strategy": {
+        "pros": [
+          "Montre que vous écoutez",
+          "Crée un repère concret"
+        ],
+        "cons": [
+          "Engage votre agenda"
+        ],
+        "risks": [
+          "Une promesse non tenue détruit la confiance plus vite qu'une absence de promesse"
+        ]
+      }
+    },
+    {
+      "id": "a_dec_listen",
+      "room": "meeting",
+      "kind": "decision",
+      "label": "Annoncer 2 semaines d'écoute avant tout changement d'organisation",
+      "cost": 2,
+      "group": "posture",
+      "strategy": {
+        "pros": [
+          "Crée de la confiance",
+          "Évite les décisions mal informées"
+        ],
+        "cons": [
+          "Peut sembler passif face au retard",
+          "Le retard ne se résorbe pas seul"
+        ],
+        "risks": [
+          "Pression de la direction si rien ne bouge"
+        ]
+      },
+      "effect": {
+        "ind": {
+          "trust": 4,
+          "cohesion": 3
+        },
+        "npc": {
+          "emma": {
+            "trust": 2
+          },
+          "karim": {
+            "trust": 5,
+            "motivation": 4
+          },
+          "lucas": {
+            "trust": -1
+          }
+        },
+        "delayed": [
+          {
+            "inDays": 2,
+            "label": "Votre période d'écoute porte ses fruits : l'équipe vous parle plus franchement.",
+            "effect": {
+              "ind": {
+                "trust": 4,
+                "cohesion": 3
+              }
+            }
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "if": {
+            "all": [
+              {
+                "info": "i_handover"
+              },
+              {
+                "info": "i_load"
+              }
+            ]
+          },
+          "text": "Votre posture est appuyée par des faits : l'équipe comprend que l'écoute n'est pas de l'inertie.",
+          "effect": {
+            "ind": {
+              "reputation": 3
+            }
+          },
+          "points": 4
+        },
+        {
+          "text": "Sans éléments de contexte, l'annonce sonne un peu vague.",
+          "points": 2
+        }
+      ],
+      "tags": [
+        "leadership",
+        "strategy"
+      ]
+    },
+    {
+      "id": "a_dec_reorg",
+      "room": "meeting",
+      "kind": "decision",
+      "label": "Annoncer immédiatement une réorganisation des responsabilités",
+      "cost": 2,
+      "group": "posture",
+      "strategy": {
+        "pros": [
+          "Montre de l'énergie",
+          "Débloque rapidement certains sujets"
+        ],
+        "cons": [
+          "Décide avec peu d'informations"
+        ],
+        "risks": [
+          "Rejet de l'équipe",
+          "Erreurs d'affectation"
+        ]
+      },
+      "effect": {
+        "ind": {
+          "productivity": 3,
+          "trust": -3
+        },
+        "npc": {
+          "karim": {
+            "trust": -4
+          },
+          "lucas": {
+            "trust": -2
+          }
+        },
+        "delayed": [
+          {
+            "inDays": 2,
+            "label": "La réorganisation précipitée génère des frictions : plusieurs rôles se chevauchent.",
+            "effect": {
+              "ind": {
+                "cohesion": -4,
+                "quality": -3
+              }
+            }
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "if": {
+            "all": [
+              {
+                "info": "i_handover"
+              },
+              {
+                "info": "i_karim"
+              },
+              {
+                "info": "i_load"
+              }
+            ]
+          },
+          "text": "Grâce à ce que vous avez appris, la réorganisation est plutôt bien reçue.",
+          "effect": {
+            "ind": {
+              "trust": 4
+            }
+          },
+          "points": 2
+        },
+        {
+          "text": "L'équipe a le sentiment que vous décidez sans la connaître.",
+          "effect": {
+            "ind": {
+              "motivation": -4
+            }
+          },
+          "points": -2
+        }
+      ],
+      "tags": [
+        "decision"
+      ]
+    }
+  ],
+  "dialogues": {
+    "d_emma": {
+      "id": "d_emma",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "emma",
+          "text": "Bonjour. Je suis contente que vous soyez là, mais on est sous l'eau. Trois sujets me sont demandés en même temps.",
+          "emotion": "worried",
+          "choices": [
+            {
+              "text": "« Racontez-moi ce qui vous pèse le plus en ce moment. »",
+              "next": "n2a",
+              "points": 2,
+              "tags": [
+                "emotional"
+              ],
+              "effect": {
+                "npc": {
+                  "emma": {
+                    "trust": 4
+                  }
+                }
+              }
+            },
+            {
+              "text": "« Je vais reprendre les priorités, ne vous inquiétez pas. »",
+              "next": "n2b",
+              "points": 0,
+              "effect": {
+                "npc": {
+                  "emma": {
+                    "trust": 1
+                  }
+                }
+              }
+            },
+            {
+              "text": "« Il faut tenir les délais, on en reparle plus tard. »",
+              "next": "n2c",
+              "points": -2,
+              "effect": {
+                "npc": {
+                  "emma": {
+                    "trust": -4,
+                    "motivation": -3
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "n2a": {
+          "speaker": "emma",
+          "text": "Les priorités changent chaque jour. Je passe plus de temps à réorganiser qu'à avancer.",
+          "emotion": "neutral",
+          "effect": {
+            "flags": [
+              "emma_listened"
+            ]
+          },
+          "choices": [
+            {
+              "text": "« Je m'engage à clarifier les trois priorités d'ici la fin de semaine. »",
+              "next": "n3",
+              "points": 2,
+              "effect": {
+                "npc": {
+                  "emma": {
+                    "trust": 3
+                  }
+                },
+                "promise": {
+                  "id": "p_emma_priorities",
+                  "npc": "emma",
+                  "text": "clarifier les trois priorités",
+                  "inDays": 3
+                }
+              }
+            },
+            {
+              "text": "« Merci. Je note, et je reviens vers vous. »",
+              "next": "n3",
+              "points": 1
+            }
+          ]
+        },
+        "n2b": {
+          "speaker": "emma",
+          "text": "D'accord… On verra bien.",
+          "emotion": "neutral",
+          "next": "n3"
+        },
+        "n2c": {
+          "speaker": "emma",
+          "text": "Très bien.",
+          "emotion": "upset",
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": "narrator",
+          "text": "Emma reprend son travail. Vous avez une idée plus précise de sa charge.",
+          "end": true,
+          "effect": {
+            "flags": [
+              "talked_emma"
+            ]
+          }
+        }
+      }
+    },
+    "d_karim": {
+      "id": "d_karim",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "karim",
+          "text": "Je suis là depuis quinze ans. J'ai déjà vu passer quatre managers. Vous aussi, vous allez changer tout sans me demander ?",
+          "emotion": "upset",
+          "variants": [
+            {
+              "if": {
+                "info": "i_karim"
+              },
+              "text": "Quinze ans ici. J'ai proposé une amélioration du processus il y a trois mois. Personne ne m'a répondu.",
+              "emotion": "upset"
+            }
+          ],
+          "choices": [
+            {
+              "text": "« Ce que vous avez proposé m'intéresse. Pouvez-vous m'en parler ? »",
+              "next": "n2a",
+              "points": 3,
+              "tags": [
+                "emotional",
+                "leadership"
+              ],
+              "effect": {
+                "npc": {
+                  "karim": {
+                    "trust": 6,
+                    "motivation": 5
+                  }
+                }
+              }
+            },
+            {
+              "text": "« Je ne change rien sans comprendre. Vous êtes la personne la mieux placée pour m'aider. »",
+              "next": "n2a",
+              "points": 2,
+              "effect": {
+                "npc": {
+                  "karim": {
+                    "trust": 4
+                  }
+                }
+              }
+            },
+            {
+              "text": "« Je suis nouveau, laissez-moi un peu de temps. »",
+              "next": "n2b",
+              "points": 0
+            },
+            {
+              "text": "« Chacun doit s'adapter à l'équipe. »",
+              "next": "n2c",
+              "points": -3,
+              "effect": {
+                "npc": {
+                  "karim": {
+                    "trust": -6,
+                    "motivation": -4
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "n2a": {
+          "speaker": "karim",
+          "text": "Alors on peut se parler vraiment. Je vous montrerai mon analyse.",
+          "emotion": "neutral",
+          "effect": {
+            "flags": [
+              "karim_engaged"
+            ]
+          },
+          "next": "n3"
+        },
+        "n2b": {
+          "speaker": "karim",
+          "text": "On verra.",
+          "emotion": "neutral",
+          "next": "n3"
+        },
+        "n2c": {
+          "speaker": "karim",
+          "text": "Je vois. Rien de nouveau.",
+          "emotion": "angry",
+          "effect": {
+            "memory": [
+              {
+                "npc": "karim",
+                "text": "Le nouveau manager a balayé son expérience d'un revers de main.",
+                "valence": -1
+              }
+            ]
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "speaker": "narrator",
+          "text": "Karim retourne à son poste.",
+          "end": true,
+          "effect": {
+            "flags": [
+              "talked_karim"
+            ]
+          }
+        }
+      }
+    },
+    "d_lucas": {
+      "id": "d_lucas",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "lucas",
+          "text": "Salut ! Les clients m'appellent tous les jours pour savoir où on en est. Je ne sais pas quoi leur répondre.",
+          "emotion": "worried",
+          "choices": [
+            {
+              "text": "« Dites-moi ce dont vous avez besoin pour répondre sereinement. »",
+              "next": "n2",
+              "points": 2,
+              "tags": [
+                "communication"
+              ],
+              "effect": {
+                "npc": {
+                  "lucas": {
+                    "trust": 4
+                  }
+                }
+              }
+            },
+            {
+              "text": "« Dites-leur que tout est sous contrôle. »",
+              "next": "n2b",
+              "points": -2,
+              "effect": {
+                "ind": {
+                  "compliance": -2,
+                  "reputation": -1
+                },
+                "npc": {
+                  "lucas": {
+                    "trust": -2
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "n2": {
+          "speaker": "lucas",
+          "text": "Avoir une date fiable. Et qu'on me prévienne avant qu'un délai glisse.",
+          "emotion": "neutral",
+          "effect": {
+            "flags": [
+              "talked_lucas"
+            ]
+          },
+          "end": true
+        },
+        "n2b": {
+          "speaker": "lucas",
+          "text": "Si vous le dites… mais je ne peux pas promettre ce que je ne maîtrise pas.",
+          "emotion": "upset",
+          "effect": {
+            "flags": [
+              "talked_lucas"
+            ]
+          },
+          "end": true
+        }
+      }
+    }
+  },
+  "events": [
+    {
+      "id": "ev_direction",
+      "if": {
+        "all": [
+          {
+            "time": "<=",
+            "value": 4
+          },
+          {
+            "not": {
+              "done": "a_dec_listen"
+            }
+          },
+          {
+            "not": {
+              "done": "a_dec_reorg"
+            }
+          }
+        ]
+      },
+      "title": "Message de la direction",
+      "text": "La direction demande où vous en êtes sur le retard du projet. Il serait bon de poser une posture claire avant la fin de journée.",
+      "effect": {
+        "ind": {
+          "reputation": -1
+        }
+      }
+    }
+  ],
+  "endings": [
+    {
+      "id": "e_great",
+      "title": "Un départ solide",
+      "text": "Vous avez compris avant d'agir, posé un cadre cohérent et créé des engagements tenables. L'équipe vous laisse sa chance.",
+      "tier": "great",
+      "if": {
+        "all": [
+          {
+            "points": ">=",
+            "value": 14
+          },
+          {
+            "npc": "karim",
+            "stat": "trust",
+            "op": ">=",
+            "value": 55
+          }
+        ]
+      }
+    },
+    {
+      "id": "e_good",
+      "title": "Un début prometteur",
+      "text": "L'équipe vous observe avec intérêt. Il reste des zones d'ombre à explorer.",
+      "tier": "good",
+      "if": {
+        "points": ">=",
+        "value": 9
+      }
+    },
+    {
+      "id": "e_mixed",
+      "title": "Un premier jour mitigé",
+      "text": "Vous avez agi avec peu d'informations ou peu d'écoute : il faudra reconstruire de la confiance.",
+      "tier": "mixed",
+      "if": {
+        "points": ">=",
+        "value": 3
+      }
+    },
+    {
+      "id": "e_poor",
+      "title": "Un faux départ",
+      "text": "L'équipe a le sentiment de ne pas être entendue. Il faudra rattraper cela dans les prochains jours.",
+      "tier": "poor"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Écouter d'abord",
+      "description": "Rencontrer chacun avant d'annoncer un cadre.",
+      "pros": [
+        "Confiance durable",
+        "Meilleures décisions"
+      ],
+      "cons": [
+        "Rythme plus lent"
+      ],
+      "risks": [
+        "Direction impatiente"
+      ]
+    },
+    {
+      "name": "Cadrer rapidement",
+      "description": "Annoncer une organisation provisoire dès aujourd'hui, avec revue à 2 semaines.",
+      "pros": [
+        "Visibilité immédiate",
+        "Sécurise les sujets urgents"
+      ],
+      "cons": [
+        "Moins informé"
+      ],
+      "risks": [
+        "Risque de rejet si perçu comme imposé"
+      ]
+    },
+    {
+      "name": "Cibler une victoire rapide",
+      "description": "Choisir un sujet bloquant et le résoudre avec l'équipe cette semaine.",
+      "pros": [
+        "Crédibilité visible"
+      ],
+      "cons": [
+        "Peut masquer des sujets de fond"
+      ],
+      "risks": [
+        "Effet de façade si les causes profondes restent"
+      ]
+    }
+  ],
+  "debriefNotes": [
+    {
+      "if": {
+        "all": [
+          {
+            "promise": "p_karim_interview",
+            "status": "pending"
+          }
+        ]
+      },
+      "text": "Vous avez promis un entretien à Karim : planifiez-le dès la prochaine journée, la confiance se joue là."
+    },
+    {
+      "if": {
+        "not": {
+          "flag": "talked_karim"
+        }
+      },
+      "text": "Vous n'avez pas rencontré Karim : c'est pourtant un profil à fort enjeu de reconnaissance."
+    }
+  ],
+  "tools": [],
+  "resources": [
+    "r_first_day",
+    "r_listening"
+  ],
+  "walkthroughs": {
+    "best": {
+      "name": "Écoute d'abord",
+      "steps": [
+        {
+          "action": "a_handover"
+        },
+        {
+          "action": "a_kpi"
+        },
+        {
+          "action": "a_talk_karim",
+          "choices": [
+            0,
+            0
+          ]
+        },
+        {
+          "action": "a_promise"
+        },
+        {
+          "action": "a_talk_emma",
+          "choices": [
+            0,
+            0
+          ]
+        },
+        {
+          "action": "a_dec_listen"
+        }
+      ]
+    },
+    "poor": {
+      "name": "Réorganisation précipitée",
+      "steps": [
+        {
+          "action": "a_talk_karim",
+          "choices": [
+            3
+          ]
+        },
+        {
+          "action": "a_talk_emma",
+          "choices": [
+            2
+          ]
+        },
+        {
+          "action": "a_dec_reorg"
+        }
+      ]
+    }
+  }
+}

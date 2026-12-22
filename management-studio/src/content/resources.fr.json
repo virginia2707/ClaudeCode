@@ -1,0 +1,227 @@
+[
+  {
+    "id": "r_first_day",
+    "title": "Prendre en charge une équipe : les 30 premiers jours",
+    "kind": "fiche",
+    "skills": [
+      "leadership"
+    ],
+    "summary": "Écouter avant d'agir, comprendre le contexte, clarifier les attentes, puis décider.",
+    "steps": [
+      "Lire la passation et les indicateurs avant de rencontrer l'équipe.",
+      "Rencontrer chacun individuellement : besoins, irritants, attentes.",
+      "Annoncer votre cadre de travail et votre cadence de suivi.",
+      "Choisir une victoire rapide visible pour installer la crédibilité.",
+      "Tenir chaque promesse faite, même petite."
+    ]
+  },
+  {
+    "id": "r_meeting",
+    "title": "Réussir sa première réunion",
+    "kind": "methode",
+    "skills": [
+      "organisation",
+      "communication"
+    ],
+    "toolId": "actionplan",
+    "summary": "Objectif, ordre du jour, temps de parole, décisions, comptes rendus.",
+    "steps": [
+      "Formuler l'objectif de la réunion en une phrase.",
+      "Envoyer l'ordre du jour à l'avance.",
+      "Distribuer la parole, chronométrer.",
+      "Conclure par décisions, responsables, échéances.",
+      "Envoyer un compte rendu sous 24 h."
+    ]
+  },
+  {
+    "id": "r_smart",
+    "title": "Fixer des objectifs SMART",
+    "kind": "methode",
+    "skills": [
+      "performance",
+      "leadership"
+    ],
+    "toolId": "smart",
+    "summary": "Un objectif utile est spécifique, mesurable, atteignable, réaliste et temporel.",
+    "steps": [
+      "Spécifique : quoi, pour qui, pourquoi.",
+      "Mesurable : un chiffre ou un critère d'observation.",
+      "Atteignable : au regard des ressources.",
+      "Réaliste : relié à un enjeu de l'équipe.",
+      "Temporel : une échéance claire."
+    ]
+  },
+  {
+    "id": "r_sbi",
+    "title": "Le feedback SBI",
+    "kind": "methode",
+    "skills": [
+      "communication"
+    ],
+    "toolId": "sbi",
+    "summary": "Situation, Comportement, Impact : décrire des faits, pas juger la personne.",
+    "steps": [
+      "Situation : quand et où.",
+      "Comportement : ce que vous avez observé précisément.",
+      "Impact : l'effet concret.",
+      "Écouter la réaction, puis convenir de la suite.",
+      "Reconnaître aussi ce qui fonctionne."
+    ]
+  },
+  {
+    "id": "r_announce",
+    "title": "Annoncer une décision difficile",
+    "kind": "fiche",
+    "skills": [
+      "communication",
+      "emotional"
+    ],
+    "summary": "Dire clairement, expliquer le pourquoi, accueillir les réactions, donner la suite.",
+    "steps": [
+      "Annoncer la décision d'emblée, sans détour.",
+      "Expliquer le contexte et les contraintes.",
+      "Accueillir les émotions sans les minimiser.",
+      "Dire ce qui est négociable et ce qui ne l'est pas.",
+      "Fixer la prochaine étape."
+    ]
+  },
+  {
+    "id": "r_listening",
+    "title": "L'écoute active",
+    "kind": "fiche",
+    "skills": [
+      "emotional",
+      "communication"
+    ],
+    "summary": "Reformuler, questionner ouvertement, laisser des silences.",
+    "steps": [
+      "Reformuler ce que vous avez compris.",
+      "Poser des questions ouvertes (« comment », « qu'est-ce qui »).",
+      "Refléter l'émotion exprimée.",
+      "Ne pas proposer de solution trop tôt.",
+      "Vérifier l'accord à la fin."
+    ]
+  },
+  {
+    "id": "r_grow",
+    "title": "Accompagner avec la méthode GROW",
+    "kind": "methode",
+    "skills": [
+      "leadership",
+      "emotional"
+    ],
+    "toolId": "grow",
+    "summary": "Goal, Reality, Options, Will : le collaborateur trouve sa solution.",
+    "steps": [
+      "Goal : quel résultat souhaité ?",
+      "Reality : où en est-on vraiment ?",
+      "Options : quelles pistes ?",
+      "Will : quel engagement concret ?",
+      "Suivi : fixer une date de point."
+    ]
+  },
+  {
+    "id": "r_mediation",
+    "title": "La médiation entre deux collaborateurs",
+    "kind": "methode",
+    "skills": [
+      "conflict"
+    ],
+    "summary": "Écouter séparément, cadrer, laisser chacun s'exprimer, chercher un accord concret.",
+    "steps": [
+      "Entretiens individuels préalables.",
+      "Cadre : confidentialité, respect, temps de parole.",
+      "Chacun expose les faits et son ressenti.",
+      "Identifier les besoins derrière les positions.",
+      "Formaliser un accord et prévoir un suivi."
+    ]
+  },
+  {
+    "id": "r_priorities",
+    "title": "Prioriser avec la matrice d'Eisenhower",
+    "kind": "methode",
+    "skills": [
+      "organisation",
+      "decision"
+    ],
+    "toolId": "eisenhower",
+    "summary": "Urgent / important : faire, planifier, déléguer, éliminer.",
+    "steps": [
+      "Lister toutes les tâches.",
+      "Classer selon urgence et importance.",
+      "Traiter d'abord l'urgent important.",
+      "Planifier l'important non urgent.",
+      "Déléguer ou supprimer le reste."
+    ]
+  },
+  {
+    "id": "r_delegation",
+    "title": "Déléguer efficacement",
+    "kind": "methode",
+    "skills": [
+      "delegation"
+    ],
+    "toolId": "raci",
+    "summary": "Confier un résultat, pas seulement une tâche, avec un niveau de contrôle adapté.",
+    "steps": [
+      "Choisir la bonne personne (compétence, charge, développement).",
+      "Expliquer le résultat attendu, le délai, les limites.",
+      "Donner les moyens et l'autorité.",
+      "Convenir de points d'étape.",
+      "Reconnaître le résultat."
+    ]
+  },
+  {
+    "id": "r_raci",
+    "title": "La matrice RACI",
+    "kind": "methode",
+    "skills": [
+      "delegation",
+      "organisation"
+    ],
+    "toolId": "raci",
+    "summary": "Qui Réalise, qui est Approbateur (un seul), qui est Consulté, qui est Informé.",
+    "steps": [
+      "Lister les tâches.",
+      "Un seul « A » par tâche.",
+      "Au moins un « R ».",
+      "Limiter les « C » pour ne pas ralentir.",
+      "Partager la matrice avec l'équipe."
+    ]
+  },
+  {
+    "id": "r_kpi",
+    "title": "Présenter des résultats à la direction",
+    "kind": "fiche",
+    "skills": [
+      "performance",
+      "strategy",
+      "negotiation"
+    ],
+    "summary": "Message clé, preuves chiffrées, risques, demande claire.",
+    "steps": [
+      "Commencer par le message clé.",
+      "Appuyer sur 3 indicateurs maximum.",
+      "Nommer les risques et les causes.",
+      "Faire une demande précise (budget, délai, décision).",
+      "Anticiper les objections."
+    ]
+  },
+  {
+    "id": "r_motivation",
+    "title": "Remotiver un collaborateur",
+    "kind": "fiche",
+    "skills": [
+      "leadership",
+      "emotional"
+    ],
+    "summary": "Comprendre la cause avant de proposer des solutions.",
+    "steps": [
+      "Observer des faits (changements récents).",
+      "Proposer un entretien privé et sans enjeu.",
+      "Explorer : charge, sens, reconnaissance, relations.",
+      "Co-construire une action et un suivi.",
+      "Reconnaître les progrès."
+    ]
+  }
+]

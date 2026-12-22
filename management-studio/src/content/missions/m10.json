@@ -1,0 +1,546 @@
+{
+  "id": "m10",
+  "world": 8,
+  "order": 10,
+  "title": "Revue de direction : présenter les résultats",
+  "difficulty": 3,
+  "minGrade": 2,
+  "finale": true,
+  "intro": {
+    "scene": "direction",
+    "lines": [
+      "Vendredi, 10 h. Bureau de direction. Hélène Garnier, directrice, a convoqué la revue trimestrielle.",
+      "Trois indicateurs, une demande de budget et une question : « Pouvez-vous nous garantir la livraison ? »"
+    ]
+  },
+  "context": "Mission finale de la formation de base : vous présentez les résultats de votre équipe, assumez les points faibles, et défendez une demande de ressources. Tout ce que vous avez décidé dans les journées précédentes compte.",
+  "npcs": [
+    "emma",
+    "lucas",
+    "karim",
+    "theo",
+    "chloe",
+    "sofia"
+  ],
+  "objectives": [
+    "Structurer une présentation orientée décision (message, preuves, risques, demande)",
+    "Défendre une demande de ressources avec des arguments chiffrés",
+    "Être transparent sur les points faibles",
+    "Mobiliser l'équipe en amont"
+  ],
+  "dayGoals": [
+    "Rassembler les preuves",
+    "Aligner l'équipe",
+    "Présenter et défendre votre demande"
+  ],
+  "time": 8,
+  "maxPoints": 24,
+  "infos": {
+    "i_kpis": {
+      "label": "Résultats du trimestre",
+      "text": "Vous disposez des indicateurs de votre équipe : productivité, qualité, satisfaction {{client}}, confiance et motivation. Les tendances dépendent de vos décisions depuis votre arrivée.",
+      "key": true
+    },
+    "i_risks": {
+      "label": "Risques à nommer",
+      "text": "Les points fragiles sont ceux que vous n'avez pas encore traités : charge, promesses en attente, confiance de certains collaborateurs.",
+      "key": true
+    },
+    "i_budget": {
+      "label": "Budget possible",
+      "text": "La direction peut accorder un renfort temporaire ou une formation, pas les deux. Elle exige 3 arguments chiffrés.",
+      "key": true
+    }
+  },
+  "actions": [
+    {
+      "id": "a_kpis",
+      "room": "office",
+      "kind": "investigate",
+      "label": "Consolider les indicateurs du trimestre",
+      "cost": 1,
+      "reveals": [
+        "i_kpis"
+      ],
+      "points": 2,
+      "tags": [
+        "performance"
+      ]
+    },
+    {
+      "id": "a_risks",
+      "room": "office",
+      "kind": "investigate",
+      "label": "Lister honnêtement les risques et points faibles",
+      "cost": 1,
+      "reveals": [
+        "i_risks"
+      ],
+      "points": 3,
+      "tags": [
+        "strategy",
+        "decision"
+      ]
+    },
+    {
+      "id": "a_budget",
+      "room": "office",
+      "kind": "investigate",
+      "label": "Préparer 3 arguments chiffrés pour votre demande",
+      "cost": 1,
+      "reveals": [
+        "i_budget"
+      ],
+      "points": 3,
+      "tags": [
+        "negotiation",
+        "strategy"
+      ]
+    },
+    {
+      "id": "a_team",
+      "room": "openspace",
+      "kind": "talk",
+      "label": "Aligner l'équipe avant la présentation",
+      "cost": 1,
+      "npc": "emma",
+      "dialogue": "d_team",
+      "tags": [
+        "leadership",
+        "communication"
+      ]
+    },
+    {
+      "id": "a_story",
+      "room": "office",
+      "kind": "decision",
+      "label": "Construire le message clé : 3 idées, une demande",
+      "cost": 1,
+      "availableIf": {
+        "info": "i_kpis"
+      },
+      "lockedHint": "Consolidez d'abord les indicateurs.",
+      "points": 3,
+      "tags": [
+        "communication",
+        "strategy"
+      ],
+      "effect": {
+        "flags": [
+          "story_ready"
+        ]
+      }
+    },
+    {
+      "id": "a_present",
+      "room": "direction",
+      "kind": "talk",
+      "label": "Présenter à la direction",
+      "cost": 3,
+      "dialogue": "d_dir",
+      "availableIf": {
+        "done": "a_story"
+      },
+      "lockedHint": "Construisez d'abord votre message clé.",
+      "tags": [
+        "strategy",
+        "negotiation",
+        "communication"
+      ]
+    }
+  ],
+  "dialogues": {
+    "d_team": {
+      "id": "d_team",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "emma",
+          "text": "On me dit que vous présentez nos résultats à la direction. Je voudrais être sûre que notre travail soit représenté justement.",
+          "emotion": "neutral",
+          "variants": [
+            {
+              "if": {
+                "npc": "emma",
+                "stat": "trust",
+                "op": "<",
+                "value": 45
+              },
+              "text": "Vous présentez nos résultats… sans nous avoir demandé ce que nous en pensons ?",
+              "emotion": "upset"
+            }
+          ],
+          "choices": [
+            {
+              "text": "« Je veux justement votre avis : quels sont les 3 points qui doivent être dits ? »",
+              "next": "n2",
+              "points": 3,
+              "tags": [
+                "leadership"
+              ],
+              "effect": {
+                "npc": {
+                  "emma": {
+                    "trust": 4
+                  }
+                },
+                "flags": [
+                  "team_aligned"
+                ]
+              }
+            },
+            {
+              "text": "« Je gère, ne vous inquiétez pas. »",
+              "next": "n3",
+              "points": 0
+            }
+          ]
+        },
+        "n2": {
+          "speaker": "emma",
+          "text": "Notre qualité de livraison, la charge qu'on porte, et le besoin d'un renfort. Mettez aussi en avant Karim et Chloé.",
+          "emotion": "happy",
+          "end": true
+        },
+        "n3": {
+          "speaker": "emma",
+          "text": "D'accord.",
+          "emotion": "neutral",
+          "end": true
+        }
+      }
+    },
+    "d_dir": {
+      "id": "d_dir",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "direction",
+          "text": "Bonjour. Je vous écoute. Où en est votre équipe, honnêtement ?",
+          "emotion": "neutral",
+          "variants": [
+            {
+              "if": {
+                "all": [
+                  {
+                    "ind": "trust",
+                    "op": ">=",
+                    "value": 60
+                  },
+                  {
+                    "ind": "productivity",
+                    "op": ">=",
+                    "value": 60
+                  }
+                ]
+              },
+              "text": "Bonjour. Les retours que j'ai sur votre équipe sont plutôt bons. Dites-moi où en est votre équipe, honnêtement.",
+              "emotion": "happy"
+            },
+            {
+              "if": {
+                "any": [
+                  {
+                    "ind": "trust",
+                    "op": "<",
+                    "value": 45
+                  },
+                  {
+                    "ind": "productivity",
+                    "op": "<",
+                    "value": 45
+                  }
+                ]
+              },
+              "text": "Bonjour. J'ai entendu des signaux préoccupants sur votre équipe. Où en êtes-vous, honnêtement ?",
+              "emotion": "worried"
+            }
+          ],
+          "choices": [
+            {
+              "text": "« Voici trois résultats chiffrés, deux risques que je traite, et une demande précise. »",
+              "next": "n2",
+              "points": 5,
+              "tags": [
+                "communication",
+                "strategy"
+              ],
+              "effect": {
+                "ind": {
+                  "reputation": 4,
+                  "compliance": 1
+                }
+              }
+            },
+            {
+              "text": "« Tout va très bien, aucun risque particulier. »",
+              "next": "n2x",
+              "points": -3,
+              "effect": {
+                "ind": {
+                  "reputation": -3,
+                  "compliance": -4
+                }
+              }
+            },
+            {
+              "text": "« Nous avons de bons résultats… mais surtout de la chance. »",
+              "next": "n2",
+              "points": -1,
+              "effect": {
+                "ind": {
+                  "reputation": -2
+                }
+              }
+            }
+          ]
+        },
+        "n2": {
+          "speaker": "direction",
+          "text": "Merci pour la clarté. Votre demande ?",
+          "emotion": "neutral",
+          "choices": [
+            {
+              "text": "« Un renfort temporaire de deux mois : trois arguments — délai de traitement, charge de l'équipe, satisfaction {{client}}. »",
+              "next": "n3",
+              "points": 5,
+              "tags": [
+                "negotiation"
+              ],
+              "effect": {
+                "ind": {
+                  "finance": 3
+                }
+              },
+              "if": {
+                "info": "i_budget"
+              }
+            },
+            {
+              "text": "« Un renfort temporaire, parce que l'équipe est fatiguée. »",
+              "next": "n3x",
+              "points": 1,
+              "tags": [
+                "negotiation"
+              ]
+            },
+            {
+              "text": "« Une prime pour l'équipe, car elle le mérite. »",
+              "next": "n3y",
+              "points": -1
+            }
+          ]
+        },
+        "n2x": {
+          "speaker": "direction",
+          "text": "Vraiment ? Les chiffres que j'ai montrent des tensions. Je préfère que vous me disiez la vérité.",
+          "emotion": "upset",
+          "effect": {
+            "flags": [
+              "lied"
+            ]
+          },
+          "next": "n2"
+        },
+        "n3": {
+          "speaker": "direction",
+          "text": "Vos arguments sont solides. Je vous accorde un renfort temporaire de deux mois. Je vous demande un point mensuel.",
+          "emotion": "happy",
+          "effect": {
+            "ind": {
+              "workload": -5,
+              "productivity": 3
+            },
+            "flags": [
+              "budget_won"
+            ]
+          },
+          "end": true
+        },
+        "n3x": {
+          "speaker": "direction",
+          "text": "L'intention est compréhensible, mais sans chiffres je ne peux pas décider. Revenez avec un dossier d'ici deux semaines.",
+          "emotion": "neutral",
+          "effect": {
+            "flags": [
+              "budget_postponed"
+            ]
+          },
+          "end": true
+        },
+        "n3y": {
+          "speaker": "direction",
+          "text": "Ce n'est pas possible dans le contexte actuel.",
+          "emotion": "neutral",
+          "effect": {
+            "ind": {
+              "reputation": -1
+            },
+            "flags": [
+              "budget_refused"
+            ]
+          },
+          "end": true
+        }
+      }
+    }
+  },
+  "events": [],
+  "endings": [
+    {
+      "id": "e_great",
+      "title": "Un leader reconnu",
+      "text": "La direction vous a écouté, a salué votre transparence et vous accorde les moyens demandés.",
+      "tier": "great",
+      "if": {
+        "all": [
+          {
+            "flag": "budget_won"
+          },
+          {
+            "points": ">=",
+            "value": 19
+          }
+        ]
+      }
+    },
+    {
+      "id": "e_good",
+      "title": "Une présentation solide",
+      "text": "Les résultats ont été entendus ; la demande reste à consolider.",
+      "tier": "good",
+      "if": {
+        "points": ">=",
+        "value": 12
+      }
+    },
+    {
+      "id": "e_mixed",
+      "title": "Une présentation mitigée",
+      "text": "Le message n'a pas totalement convaincu.",
+      "tier": "mixed",
+      "if": {
+        "points": ">=",
+        "value": 5
+      }
+    },
+    {
+      "id": "e_poor",
+      "title": "Une crédibilité entamée",
+      "text": "La direction doute de la fiabilité de vos informations.",
+      "tier": "poor"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Transparence + demande chiffrée",
+      "description": "Résultats, risques, trois arguments, demande précise.",
+      "pros": [
+        "Crédibilité",
+        "Décision facilitée"
+      ],
+      "cons": [
+        "Expose les faiblesses"
+      ],
+      "risks": [
+        "Peut déclencher du contrôle"
+      ]
+    },
+    {
+      "name": "Présentation « vitrine »",
+      "description": "Ne présenter que les réussites.",
+      "pros": [
+        "Image valorisante"
+      ],
+      "cons": [
+        "Peu crédible à moyen terme"
+      ],
+      "risks": [
+        "Perte de confiance si découvert"
+      ]
+    },
+    {
+      "name": "Demande sans présentation",
+      "description": "Aller droit à la demande.",
+      "pros": [
+        "Gain de temps"
+      ],
+      "cons": [
+        "Peu de contexte"
+      ],
+      "risks": [
+        "Refus ou report"
+      ]
+    }
+  ],
+  "debriefNotes": [
+    {
+      "if": {
+        "flag": "lied"
+      },
+      "text": "Minimiser les risques fragilise votre crédibilité : la direction dispose d'autres sources d'information."
+    },
+    {
+      "if": {
+        "not": {
+          "flag": "team_aligned"
+        }
+      },
+      "text": "Vous n'avez pas aligné l'équipe avant la présentation : elle peut se sentir peu représentée."
+    }
+  ],
+  "tools": [],
+  "resources": [
+    "r_kpi"
+  ],
+  "walkthroughs": {
+    "best": {
+      "name": "Preuves, équipe, présentation honnête",
+      "steps": [
+        {
+          "action": "a_kpis"
+        },
+        {
+          "action": "a_risks"
+        },
+        {
+          "action": "a_budget"
+        },
+        {
+          "action": "a_team",
+          "choices": [
+            0
+          ]
+        },
+        {
+          "action": "a_story"
+        },
+        {
+          "action": "a_present",
+          "choices": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "poor": {
+      "name": "Vitrine",
+      "steps": [
+        {
+          "action": "a_kpis"
+        },
+        {
+          "action": "a_story"
+        },
+        {
+          "action": "a_present",
+          "choices": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  }
+}
