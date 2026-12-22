@@ -1,0 +1,116 @@
+// Amies de Rouen — modèle de données.
+// SQLite en développement. Pour MySQL en production : provider = "mysql".
+// Les valeurs "enum" sont des String validées côté application (voir src/lib/constants.ts) :
+// Role: MEMBER | ADMIN          UserStatus: ACTIVE | BANNED
+// EventStatus: PENDING | APPROVED | REJECTED | CANCELLED
+// RegistrationStatus: CONFIRMED | WAITLIST | PENDING_PAYMENT
+// PaymentKind: MEMBERSHIP | EVENT   PaymentStatus: PENDING | PAID
+// ReportStatus: OPEN | DISMISSED | ACTIONED
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String    @id @default(cuid())
+  firstName         String
+  email             String    @unique
+  passwordHash      String
+  birthDate         DateTime
+  city              String    @default("Rouen")
+  bio               String    @default("")
+  interests         String    @default("") // liste séparée par des virgules
+  role              String    @default("MEMBER")
+  status            String    @default("ACTIVE")
+  banReason         String?
+  charterAcceptedAt DateTime  @default(now())
+  membershipEndsAt  DateTime? // null = jamais adhérente
+  createdAt         DateTime  @default(now())
+
+  organizedEvents Event[]        @relation("Organizer")
+  registrations   Registration[]
+  payments        Payment[]
+  reportsMade     Report[]       @relation("Reporter")
+  reportsAbout    Report[]       @relation("Target")
+  moderationLogs  ModerationLog[] @relation("Admin")
+  moderationAbout ModerationLog[] @relation("LogTarget")
+}
+
+model Event {
+  id              String   @id @default(cuid())
+  title           String
+  description     String
+  category        String
+  location        String
+  startsAt        DateTime
+  capacity        Int
+  priceCents      Int      @default(0)
+  whatsappLink    String?
+  status          String   @default("PENDING")
+  rejectionReason String?
+  isOfficial      Boolean  @default(false)
+  organizerId     String
+  organizer       User     @relation("Organizer", fields: [organizerId], references: [id])
+  createdAt       DateTime @default(now())
+
+  registrations Registration[]
+  payments      Payment[]
+  reports       Report[]
+}
+
+model Registration {
+  id        String   @id @default(cuid())
+  eventId   String
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status    String
+  createdAt DateTime @default(now())
+
+  @@unique([eventId, userId])
+}
+
+model Payment {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind        String
+  eventId     String?
+  event       Event?    @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  amountCents Int
+  status      String    @default("PENDING")
+  method      String    @default("HELLOASSO") // MOCK | HELLOASSO
+  createdAt   DateTime  @default(now())
+  paidAt      DateTime?
+}
+
+model Report {
+  id           String    @id @default(cuid())
+  reporterId   String
+  reporter     User      @relation("Reporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  targetUserId String?
+  target       User?     @relation("Target", fields: [targetUserId], references: [id], onDelete: SetNull)
+  eventId      String?
+  event        Event?    @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  reason       String
+  status       String    @default("OPEN")
+  resolution   String?
+  createdAt    DateTime  @default(now())
+  resolvedAt   DateTime?
+}
+
+model ModerationLog {
+  id           String   @id @default(cuid())
+  adminId      String
+  admin        User     @relation("Admin", fields: [adminId], references: [id])
+  targetUserId String?
+  target       User?    @relation("LogTarget", fields: [targetUserId], references: [id], onDelete: SetNull)
+  action       String
+  note         String   @default("")
+  createdAt    DateTime @default(now())
+}
